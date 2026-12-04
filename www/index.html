@@ -1234,6 +1234,32 @@
     }
     .qz-chip:hover { border-color: var(--blue); color: var(--blue); }
     .qz-chip.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .qz-newonly {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .qz-newonly input {
+      width: 18px;
+      height: 18px;
+      margin: 1px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--blue);
+    }
+    .qz-newonly-text { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; }
+    .qz-newonly-text b { font-weight: 700; }
+    .qz-newonly-text span { font-size: 0.74rem; color: var(--muted); }
+    .qz-newonly:has(input:checked) { border-color: var(--blue); }
+    html.glove .qz-newonly { padding: 14px 14px; }
+    html.glove .qz-newonly input { width: 26px; height: 26px; }
+    html.glove .qz-newonly-text { font-size: 1rem; }
+    html.glove .qz-newonly-text span { font-size: 0.88rem; }
     .qz-filter-hint { font-size: 0.78rem; color: var(--muted); margin: 8px 0 4px; }
     .qz-missed-btn {
       width: 100%;
@@ -3292,6 +3318,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
               <button class="qz-chip" data-val="D4" onclick="qzToggleChip(this,'dw','grade')">D4</button>
               <button class="qz-chip" data-val="D5" onclick="qzToggleChip(this,'dw','grade')">D5</button>
             </div>
+            <label class="qz-newonly">
+              <input type="checkbox" id="qz-dw-newonly" onchange="setNewOnly(this,'qz','dw')">
+              <span class="qz-newonly-text"><b>Only new at this grade</b><span id="qz-dw-newonly-note">Pick a grade above to use this</span></span>
+            </label>
           </div>
           <div class="qz-filter-section">
             <div class="qz-filter-label">Topic</div>
@@ -3374,6 +3404,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
               <button class="qz-chip" data-val="D4" onclick="exToggleChip(this,'dw','grade')">D4</button>
               <button class="qz-chip" data-val="D5" onclick="exToggleChip(this,'dw','grade')">D5</button>
             </div>
+            <label class="qz-newonly">
+              <input type="checkbox" id="ex-dw-newonly" onchange="setNewOnly(this,'ex','dw')">
+              <span class="qz-newonly-text"><b>Only new at this grade</b><span id="ex-dw-newonly-note">Pick a grade above to use this</span></span>
+            </label>
           </div>
           <div class="qz-filter-section">
             <div class="qz-filter-label">Topic (optional)</div>
@@ -3456,6 +3490,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
               <button class="qz-chip" data-val="D4" onclick="fcToggleChip(this,'dw','grade')">D4</button>
               <button class="qz-chip" data-val="D5" onclick="fcToggleChip(this,'dw','grade')">D5</button>
             </div>
+            <label class="qz-newonly">
+              <input type="checkbox" id="fc-dw-newonly" onchange="setNewOnly(this,'fc','dw')">
+              <span class="qz-newonly-text"><b>Only new at this grade</b><span id="fc-dw-newonly-note">Pick a grade above to use this</span></span>
+            </label>
           </div>
           <div class="qz-filter-section">
             <div class="qz-filter-label">Topic</div>
@@ -3812,6 +3850,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
                 <button class="qz-chip" data-val="WW3" onclick="qzToggleChip(this,'ww','grade')">WW3</button>
                 <button class="qz-chip" data-val="WW4" onclick="qzToggleChip(this,'ww','grade')">WW4</button>
               </div>
+              <label class="qz-newonly">
+                <input type="checkbox" id="qz-ww-newonly" onchange="setNewOnly(this,'qz','ww')">
+                <span class="qz-newonly-text"><b>Only new at this grade</b><span id="qz-ww-newonly-note">Pick a grade above to use this</span></span>
+              </label>
             </div>
             <div class="qz-filter-section">
               <div class="qz-filter-label">Topic</div>
@@ -3882,6 +3924,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
                 <button class="qz-chip" data-val="WW3" onclick="exToggleChip(this,'ww','grade')">WW3</button>
                 <button class="qz-chip" data-val="WW4" onclick="exToggleChip(this,'ww','grade')">WW4</button>
               </div>
+              <label class="qz-newonly">
+                <input type="checkbox" id="ex-ww-newonly" onchange="setNewOnly(this,'ex','ww')">
+                <span class="qz-newonly-text"><b>Only new at this grade</b><span id="ex-ww-newonly-note">Pick a grade above to use this</span></span>
+              </label>
             </div>
             <div class="qz-filter-section">
               <div class="qz-filter-label">Topic (optional)</div>
@@ -3954,6 +4000,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
                 <button class="qz-chip" data-val="WW3" onclick="fcToggleChip(this,'ww','grade')">WW3</button>
                 <button class="qz-chip" data-val="WW4" onclick="fcToggleChip(this,'ww','grade')">WW4</button>
               </div>
+              <label class="qz-newonly">
+                <input type="checkbox" id="fc-ww-newonly" onchange="setNewOnly(this,'fc','ww')">
+                <span class="qz-newonly-text"><b>Only new at this grade</b><span id="fc-ww-newonly-note">Pick a grade above to use this</span></span>
+              </label>
             </div>
             <div class="qz-filter-section">
               <div class="qz-filter-label">Topic</div>
@@ -7293,6 +7343,45 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
 
   const QZ_MAX = 10;
 
+  // ── "Only new at this grade": skip questions already fair game one grade lower ──
+  // A question tagged T3, T4, T5 is new at T3. One tagged T2–T5 is not new at T3.
+  function gradeBelow(g) {
+    const m = /^([A-Z]+)(\d)$/.exec(g);
+    return m && +m[2] > 1 ? m[1] + (+m[2] - 1) : null;
+  }
+
+  function isNewAtGrade(q, grades) {
+    return [...grades].some(g => {
+      const below = gradeBelow(g);
+      return q.grades.includes(g) && !(below && q.grades.includes(below));
+    });
+  }
+
+  function newOnlyFilters(kind) {
+    return { qz: QZ_FILTERS, ex: EX_FILTERS, fc: FC_FILTERS }[kind];
+  }
+
+  function updateNewOnlyNote(kind, disc) {
+    const note = document.getElementById(kind + '-' + disc + '-newonly-note');
+    if (!note) return;
+    const f = newOnlyFilters(kind)[disc];
+    if (f.grades.size === 0) {
+      note.textContent = 'Pick a grade above to use this';
+      return;
+    }
+    const bank = disc === 'dw' ? QUIZ_BANK : WW_QUIZ_BANK;
+    const newCount = bank.filter(q => isNewAtGrade(q, f.grades)).length;
+    note.textContent = newCount === 0
+      ? 'No questions are new at this grade yet. Turn this off to study the full grade.'
+      : 'Skips material you covered at the grade below.';
+  }
+
+  function setNewOnly(input, kind, disc) {
+    newOnlyFilters(kind)[disc].newOnly = input.checked;
+    updateNewOnlyNote(kind, disc);
+    ({ qz: qzUpdateHint, ex: exUpdateHint, fc: fcUpdateHint })[kind](disc);
+  }
+
   const QZ_FILTERS = {
     dw: { grades: new Set(), topics: new Set() },
     ww: { grades: new Set(), topics: new Set() }
@@ -7315,6 +7404,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     if (btn.classList.contains('active')) set.add(btn.dataset.val);
     else set.delete(btn.dataset.val);
     qzUpdateHint(disc);
+    updateNewOnlyNote('qz', disc);
   }
 
   function qzBuildPool(disc, missedOnly) {
@@ -7325,6 +7415,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     return bank.filter(q => {
       if (missedOnly && !missed.has(q.id)) return false;
       if (grades.size > 0 && !q.grades.some(g => grades.has(g))) return false;
+      if (grades.size > 0 && QZ_FILTERS[disc].newOnly && !isNewAtGrade(q, grades)) return false;
       if (topics.size > 0 && !topics.has(q.topic)) return false;
       return true;
     });
@@ -7490,6 +7581,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     const set = type === 'grade' ? EX_FILTERS[disc].grades : EX_FILTERS[disc].topics;
     if (btn.classList.contains('active')) set.add(btn.dataset.val); else set.delete(btn.dataset.val);
     exUpdateHint(disc);
+    updateNewOnlyNote('ex', disc);
   }
 
   function exBuildPool(disc) {
@@ -7498,6 +7590,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     const topics = EX_FILTERS[disc].topics;
     return bank.filter(q => {
       if (grades.size > 0 && !q.grades.some(g => grades.has(g))) return false;
+      if (grades.size > 0 && EX_FILTERS[disc].newOnly && !isNewAtGrade(q, grades)) return false;
       if (topics.size > 0 && !topics.has(q.topic)) return false;
       return true;
     });
@@ -7687,6 +7780,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     const set = type === 'grade' ? FC_FILTERS[disc].grades : FC_FILTERS[disc].topics;
     if (btn.classList.contains('active')) set.add(btn.dataset.val); else set.delete(btn.dataset.val);
     fcUpdateHint(disc);
+    updateNewOnlyNote('fc', disc);
   }
 
   function fcBuildPool(disc, weakOnly) {
@@ -7697,6 +7791,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     return bank.filter(q => {
       if (weakOnly && !missed.has(q.id)) return false;
       if (grades.size > 0 && !q.grades.some(g => grades.has(g))) return false;
+      if (grades.size > 0 && FC_FILTERS[disc].newOnly && !isNewAtGrade(q, grades)) return false;
       if (topics.size > 0 && !topics.has(q.topic)) return false;
       return true;
     });
