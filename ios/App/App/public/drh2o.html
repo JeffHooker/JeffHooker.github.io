@@ -5016,20 +5016,20 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "What is the maximum residual disinfectant level (MRDL) for chlorine in drinking water under the Stage 1 DBPR?",
     choices: ["0.8 mg/L", "2.0 mg/L", "4.0 mg/L", "6.0 mg/L"],
     answer: 2,
-    explain: "<b>The MRDL for chlorine is 4.0 mg/L.</b> This is an annual average measured at entry points to the distribution system, not to be confused with the maximum contaminant level for chlorite or chloramines."
+    explain: "<b>The MRDL for chlorine is 4.0 mg/L (as Cl₂), and chloramines have the same 4.0 mg/L MRDL.</b> Compliance is a running annual average of monthly averages, using samples from the distribution system at the total coliform sampling sites. Chlorine dioxide's MRDL is 0.8 mg/L, measured at the entry point. (40 CFR 141.132)"
   },
   {
     id:"dw-0005", discipline:"dw", sub:"treatment", topic:"chlorination",
     grades:["T2","T3","T4","T5","D2","D3","D4","D5"], diff:2, type:"concept",
     q: "Breakpoint chlorination refers to the point at which:",
     choices: [
-      "Chlorine dose equals the chlorine demand exactly",
-      "Chloramines are destroyed and free residual begins to rise",
+      "Chlorine dose first produces any measurable combined residual",
+      "Most chloramines are destroyed and free residual begins to rise",
       "The chlorine residual reaches 4.0 mg/L",
       "Chlorine gas is first detectable in the air"
     ],
     answer: 1,
-    explain: "<b>Breakpoint is where all chloramines are oxidized and free residual starts to increase.</b> Additional chlorine beyond the breakpoint appears as free chlorine residual."
+    explain: "<b>The breakpoint is the low point on the residual curve, where added chlorine has oxidized most of the chloramines and free residual starts to climb.</b> Past the breakpoint, added chlorine shows up as free residual, though a small combined residual may remain."
   },
   {
     id:"dw-0006", discipline:"dw", sub:"treatment", topic:"chlorination",
@@ -5052,7 +5052,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Sodium hypochlorite (liquid bleach, ~12%)",
       "Calcium hypochlorite granules (~65–70%)",
       "Chlorine gas (100%)",
-      "Chlorine dioxide"
+      "Lithium hypochlorite (~35%)"
     ],
     answer: 2,
     explain: "<b>Chlorine gas is 100% available chlorine by weight.</b> Calcium hypochlorite is ~65–70%, making it the most concentrated dry form, but gas still has the highest overall content."
@@ -5081,10 +5081,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0010", discipline:"dw", sub:"treatment", topic:"chlorination",
     grades:["T1","T2","T3","T4","T5","D1","D2","D3","D4","D5"], diff:1, type:"reg",
-    q: "What is the minimum free chlorine residual required at the entry point to a distribution system under the Surface Water Treatment Rule?",
+    q: "Under the SWTR, what is the minimum residual disinfectant concentration in water entering the distribution system?",
     choices: ["0.1 mg/L", "0.2 mg/L", "0.5 mg/L", "1.0 mg/L"],
     answer: 1,
-    explain: "<b>The SWTR requires a minimum of 0.2 mg/L free chlorine (or equivalent) at the entry point.</b> This ensures residual protection throughout the distribution system."
+    explain: "<b>Water entering the distribution system must carry at least 0.2 mg/L of residual disinfectant (free or combined), and it may not drop below that for more than 4 hours.</b> In the distribution system itself, the federal rule requires a detectable residual (or HPC of 500/mL or less) in at least 95% of samples; many states require more."
   },
 
   // --- CT CALCULATIONS AND LOG INACTIVATION ---
@@ -5112,10 +5112,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0013", discipline:"dw", sub:"treatment", topic:"ct-inactivation",
     grades:["T2","T3","T4","T5"], diff:2, type:"reg",
-    q: "The SWTR requires a minimum of how many log inactivation of Giardia lamblia cysts?",
+    q: "The SWTR requires a combined total of how many logs of Giardia lamblia removal and/or inactivation?",
     choices: ["0.5 log", "1.0 log", "2.0 log", "3.0 log"],
     answer: 3,
-    explain: "<b>The SWTR requires 3-log (99.9%) inactivation/removal of Giardia.</b> This can be achieved through a combination of treatment (filtration = 2.5 log removal credit) and disinfection."
+    explain: "<b>The SWTR requires 3-log (99.9%) total removal and/or inactivation of Giardia.</b> Filtration earns removal credit (2.5-log for conventional, 2.0-log for direct or DE filtration), and disinfection CT must provide the rest."
   },
   {
     id:"dw-0014", discipline:"dw", sub:"treatment", topic:"ct-inactivation",
@@ -5152,7 +5152,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "CT is only affected by pH, not temperature"
     ],
     answer: 1,
-    explain: "<b>Colder water requires higher CT because disinfection chemistry slows at lower temperatures.</b> CT tables are organized by temperature — systems must use CT values for the lowest temperature they experience."
+    explain: "<b>Colder water requires higher CT because disinfection slows at lower temperatures.</b> CT tables are organized by temperature. Compliance CT uses the water temperature actually measured, so cold months are usually hardest to meet, and designers size contact time for the coldest expected water."
   },
   {
     id:"dw-0018", discipline:"dw", sub:"treatment", topic:"ct-inactivation",
@@ -5253,7 +5253,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "The concentration of coagulant in the water"
     ],
     answer: 1,
-    explain: "<b>Zeta potential measures the surface charge of colloidal particles.</b> When zeta potential is near zero, particles are destabilized and coagulation is effective. Values far from zero indicate restabilization."
+    explain: "<b>Zeta potential measures the surface charge on colloidal particles.</b> Raw water particles are usually strongly negative. As coagulant neutralizes that charge and zeta potential nears zero, particles destabilize and clump. Overdosing can reverse the charge and restabilize them."
   },
 
   // --- FILTRATION ---
@@ -5297,7 +5297,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Ion exchange"
     ],
     answer: 0,
-    explain: "<b>Conventional filtration provides effective physical removal of Cryptosporidium.</b> Chlorine at typical drinking water doses does NOT inactivate Cryptosporidium — physical removal or UV is required."
+    explain: "<b>Conventional treatment with filtration physically removes Cryptosporidium.</b> Typical chlorine doses do not inactivate it. Additional credit under LT2 comes from tools such as UV, ozone, chlorine dioxide, membranes, or improved filter performance."
   },
   {
     id:"dw-0030", discipline:"dw", sub:"treatment", topic:"filtration",
@@ -5414,9 +5414,9 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     id:"dw-0039", discipline:"dw", sub:"treatment", topic:"dbp",
     grades:["T2","T3","T4","T5"], diff:2, type:"concept",
     q: "Which disinfectant produces the least amount of trihalomethanes?",
-    choices: ["Chlorine gas", "Sodium hypochlorite", "Chloramines", "Chlorine dioxide"],
+    choices: ["Chlorine gas", "Sodium hypochlorite", "Chloramines", "Free chlorine at a higher pH (above 8)"],
     answer: 2,
-    explain: "<b>Chloramines produce significantly fewer THMs than free chlorine.</b> This is why many utilities switch to chloramines as a secondary disinfectant. Chlorine dioxide also produces fewer THMs but generates chlorite as a byproduct."
+    explain: "<b>Chloramines form far fewer THMs than free chlorine</b>, which is why many utilities use them as a secondary disinfectant. Using free chlorine at a higher pH actually increases THM formation. (Chlorine dioxide forms essentially no THMs, but it produces chlorite.)"
   },
   {
     id:"dw-0040", discipline:"dw", sub:"treatment", topic:"dbp",
@@ -5429,7 +5429,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Chloramination of water containing bromide"
     ],
     answer: 1,
-    explain: "<b>Bromate forms when ozone reacts with naturally occurring bromide in source water.</b> The MCL for bromate is 0.010 mg/L. Reducing ozone dose or using ozone with UV can minimize bromate formation."
+    explain: "<b>Bromate forms when ozone reacts with bromide in the source water.</b> The MCL for bromate is 0.010 mg/L. Plants limit it by lowering pH before ozonation, adding ammonia (or chlorine then ammonia), and keeping the ozone dose and residual as low as possible."
   },
   {
     id:"dw-0041", discipline:"dw", sub:"treatment", topic:"dbp",
@@ -5483,7 +5483,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0045", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
     grades:["T1","T2","T3","T4","T5","D1","D2","D3","D4","D5"], diff:1, type:"reg",
-    q: "Under the SDWA, which type of water system is defined as serving at least 25 people or having at least 15 service connections year-round?",
+    q: "Under the SDWA, which type of water system serves at least 25 year-round residents or has at least 15 service connections used by year-round residents?",
     choices: [
       "Non-community water system",
       "Community water system (CWS)",
@@ -5537,10 +5537,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0049", discipline:"dw", sub:"distribution", topic:"lcr",
     grades:["T2","T3","T4","T5","D2","D3","D4","D5"], diff:2, type:"reg",
-    q: "Under the Lead and Copper Rule, the action level for lead is:",
+    q: "Under the current Lead and Copper Rule (before the LCRI takes effect in November 2027), the action level for lead is:",
     choices: ["0.005 mg/L", "0.010 mg/L", "0.015 mg/L", "0.050 mg/L"],
     answer: 2,
-    explain: "<b>The Lead and Copper Rule action level for lead is 0.015 mg/L (15 ppb).</b> If more than 10% of tap samples exceed this level, the system must take action including corrosion control treatment."
+    explain: "<b>The current lead action level is 0.015 mg/L (15 ppb).</b> If the 90th percentile of tap samples exceeds it, the system must take actions such as corrosion control treatment and public education. The 2024 Lead and Copper Rule Improvements (LCRI) lower it to 0.010 mg/L starting November 1, 2027."
   },
   {
     id:"dw-0050", discipline:"dw", sub:"distribution", topic:"lcr",
@@ -5548,7 +5548,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "Under the Lead and Copper Rule, the action level for copper is:",
     choices: ["0.3 mg/L", "0.5 mg/L", "1.0 mg/L", "1.3 mg/L"],
     answer: 3,
-    explain: "<b>The copper action level is 1.3 mg/L.</b> The lead action level is 0.015 mg/L. Both use the 90th percentile of first-draw tap samples to determine compliance."
+    explain: "<b>The copper action level is 1.3 mg/L.</b> The lead action level is 0.015 mg/L, dropping to 0.010 mg/L under the LCRI on November 1, 2027. Both are compared against the 90th percentile of tap samples."
   },
   {
     id:"dw-0051", discipline:"dw", sub:"distribution", topic:"lcr",
@@ -5561,7 +5561,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Grab samples from the distribution main"
     ],
     answer: 1,
-    explain: "<b>LCR samples are first-draw after 6+ hours of stagnation.</b> This approach captures water that has been in contact with lead-containing plumbing, maximizing the likelihood of detecting lead leaching."
+    explain: "<b>Current LCR samples are first-draw samples after at least 6 hours of stagnation.</b> This captures water that has sat in contact with household plumbing. Under the LCRI (from November 2027), sites with lead service lines collect both a first-liter and a fifth-liter sample, and the higher result counts."
   },
   {
     id:"dw-0052", discipline:"dw", sub:"distribution", topic:"lcr",
@@ -5664,15 +5664,15 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0060", discipline:"dw", sub:"treatment", topic:"turbidity",
     grades:["T2","T3","T4","T5"], diff:2, type:"reg",
-    q: "Raw water turbidity above 1 NTU in groundwater under the direct influence of surface water triggers:",
+    q: "Under the SWTR, to remain unfiltered, a surface water or GWUDI system's source water turbidity must not exceed:",
     choices: [
-      "Immediate shutdown of the source",
-      "Additional monitoring and possible treatment requirements",
-      "Automatic MCL violation",
-      "A mandatory switch to a bottled water supply for customers"
+      "1 NTU",
+      "5 NTU",
+      "10 NTU",
+      "0.3 NTU"
     ],
     answer: 1,
-    explain: "<b>Elevated turbidity in GWUDI triggers additional monitoring and may require treatment changes.</b> Turbidity spikes in GWUDI often indicate surface water influence and potential pathogen contamination."
+    explain: "<b>Unfiltered systems must keep source water turbidity at or below 5 NTU (40 CFR 141.71).</b> The State can excuse an occasional unusual and unpredictable event, but repeated exceedances mean the system must install filtration. In GWUDI sources, turbidity spikes after storms are a sign of surface water influence."
   },
   {
     id:"dw-0061", discipline:"dw", sub:"treatment", topic:"turbidity",
@@ -5708,7 +5708,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0064", discipline:"dw", sub:"treatment", topic:"fluoridation",
     grades:["T2","T3","T4","T5"], diff:2, type:"concept",
-    q: "Which fluoride compound is most commonly used for water fluoridation due to its ease of handling?",
+    q: "Which fluoride compound is most commonly used for water fluoridation, largely because it is an inexpensive liquid that is easy to feed?",
     choices: [
       "Sodium fluoride (NaF)",
       "Hydrofluosilicic acid (H₂SiF₆)",
@@ -5742,7 +5742,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Only a lab coat and disposable nitrile gloves, since it is dilute"
     ],
     answer: 1,
-    explain: "<b>Hydrofluosilicic acid is highly corrosive and requires acid-resistant PPE including face shield, chemical-resistant gloves, and apron.</b> Hydrofluoric acid burns are extremely dangerous — an eyewash station must be immediately accessible."
+    explain: "<b>Fluorosilicic acid is highly corrosive and calls for acid-resistant PPE: face shield, chemical-resistant gloves, and apron.</b> It can release hydrogen fluoride vapor, so ventilation matters, and an eyewash and safety shower must be close at hand."
   },
 
   // --- GIARDIA AND CRYPTOSPORIDIUM ---
@@ -5762,7 +5762,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0068", discipline:"dw", sub:"treatment", topic:"pathogens",
     grades:["T3","T4","T5"], diff:3, type:"reg",
-    q: "Under the LT2ESWTR, systems with higher Cryptosporidium concentrations in source water must achieve additional treatment. What is the maximum additional treatment required?",
+    q: "Under LT2, what is the most additional Cryptosporidium treatment a conventional filtration plant can be required to provide (Bin 4)?",
     choices: [
       "0.5 log additional removal",
       "1.0 log additional removal",
@@ -5770,7 +5770,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "5.5 log additional removal"
     ],
     answer: 2,
-    explain: "<b>LT2ESWTR Bin 4 systems (highest Cryptosporidium risk) must achieve 2.5 additional log treatment.</b> Systems are classified into bins based on 2 years of source water monitoring and must meet additional treatment requirements accordingly."
+    explain: "<b>A conventional filtration plant in Bin 4 (3.0 oocysts/L or more) needs 2.5-log of additional Cryptosporidium treatment.</b> Bins are set from source water monitoring. Direct filtration plants in Bin 4 need 3.0-log. (40 CFR 141.711)"
   },
   {
     id:"dw-0069", discipline:"dw", sub:"treatment", topic:"pathogens",
@@ -5824,7 +5824,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0073", discipline:"dw", sub:"treatment", topic:"chemical-safety",
     grades:["T1","T2","T3","T4","T5","D1","D2","D3","D4","D5"], diff:1, type:"safety",
-    q: "When a chlorine gas cylinder is leaking at the valve, the FIRST action should be:",
+    q: "A trained operator is responding to a chlorine gas cylinder leaking at the valve. The FIRST action should be:",
     choices: [
       "Immediately apply a repair kit to stop the leak",
       "Put on respiratory protection (SCBA) before approaching",
@@ -5832,7 +5832,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Call 911 and evacuate without taking any action"
     ],
     answer: 1,
-    explain: "<b>Always don SCBA before approaching a chlorine gas leak.</b> Attempting to repair a leak without proper respiratory protection is life-threatening. Emergency response kits (chlorine A, B, C kits) are used only after donning SCBA."
+    explain: "<b>Always put on SCBA before approaching a chlorine leak.</b> Approaching without respiratory protection is life-threatening. Emergency kits (Chlorine Institute A, B, or C) are used only after SCBA is on. Untrained staff should evacuate upwind and call for help."
   },
   {
     id:"dw-0074", discipline:"dw", sub:"treatment", topic:"chemical-safety",
@@ -5850,10 +5850,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0075", discipline:"dw", sub:"treatment", topic:"chemical-safety",
     grades:["T2","T3","T4","T5","D2","D3","D4","D5"], diff:2, type:"safety",
-    q: "The threshold limit value (TLV-C) for chlorine gas — the concentration that should never be exceeded — is:",
+    q: "The OSHA permissible exposure limit (PEL) for chlorine gas is a ceiling — a concentration that must never be exceeded — of:",
     choices: ["0.5 ppm", "1 ppm", "3 ppm", "5 ppm"],
     answer: 1,
-    explain: "<b>The ACGIH TLV-Ceiling for chlorine is 1 ppm.</b> This ceiling value should never be exceeded at any time. The skin/eyes are affected at much lower concentrations than inhalation injury thresholds."
+    explain: "<b>OSHA's PEL for chlorine is a 1 ppm ceiling.</b> NIOSH recommends a lower 0.5 ppm ceiling, and the ACGIH TLV is 0.1 ppm as an 8-hour average with a 0.4 ppm short-term limit. Follow the strictest limit your employer adopts."
   },
 
   // --- DISTRIBUTION SYSTEM ---
@@ -5920,7 +5920,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0081", discipline:"dw", sub:"distribution", topic:"distribution-ops",
     grades:["D2","D3","D4","D5"], diff:2, type:"reg",
-    q: "What is the required chlorine residual test result to return a repaired water main to service after disinfection?",
+    q: "A new water main is disinfected using the AWWA C651 continuous-feed method. What chlorine result is required before it can be flushed and placed in service?",
     choices: [
       "At least 0.2 mg/L free chlorine remaining after the 24-hour hold",
       "10 mg/L or more after the 24-hour hold, plus passing bacteriological samples",
@@ -5928,14 +5928,14 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "At least 0.5 mg/L free chlorine remaining after the 24-hour hold"
     ],
     answer: 1,
-    explain: "<b>Under AWWA C651, water held in the new or repaired main for 24 hours must still have at least 10 mg/L free chlorine (starting from about 25 mg/L with the continuous-feed method).</b> The main is then flushed until the residual is back to normal system levels, and bacteriological samples must pass before it returns to service. State rules may add requirements."
+    explain: "<b>Under the continuous-feed method, water held in the new main for 24 hours must still have at least 10 mg/L free chlorine (starting from about 25 mg/L).</b> The main is then flushed back to normal residual, and bacteriological samples must pass before service. Repairs after a main break usually follow a different C651 procedure (swabbing or slug dosing and flushing). State rules may add requirements."
   },
 
   // --- SAMPLING (COLIFORM, DISTRIBUTION, SOURCE) ---
   {
     id:"dw-0082", discipline:"dw", sub:"distribution", topic:"coliform-sampling",
     grades:["T1","T2","T3","T4","T5","D1","D2","D3","D4","D5"], diff:1, type:"reg",
-    q: "Under the Total Coliform Rule, if a routine sample tests positive for total coliform, the utility must:",
+    q: "Under the Revised Total Coliform Rule, if a routine sample tests positive for total coliform, the utility must:",
     choices: [
       "Immediately notify the public and shut down the system",
       "Collect repeat samples at the same tap and nearby taps within 24 hours",
@@ -5943,7 +5943,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Report the result to the state but no immediate action is required"
     ],
     answer: 1,
-    explain: "<b>A TC-positive result requires collection of repeat samples within 24 hours.</b> Repeat samples are collected from the same site, one site upstream, and one site downstream. Results determine if an MCL violation has occurred."
+    explain: "<b>A total coliform-positive routine sample requires at least 3 repeat samples within 24 hours</b>: at the same tap and within 5 service connections upstream and downstream. The results decide whether a Level 1 or Level 2 assessment or an E. coli MCL violation follows."
   },
   {
     id:"dw-0083", discipline:"dw", sub:"distribution", topic:"coliform-sampling",
@@ -5956,7 +5956,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Any E. coli-positive result found in a raw source water sample"
     ],
     answer: 1,
-    explain: "<b>The RTCR triggers Level 1 or Level 2 assessments based on patterns of TC-positive results.</b> Level 2 is triggered by more serious patterns (such as E. coli detection), requiring a more thorough investigation."
+    explain: "<b>A Level 1 assessment is triggered by patterns such as more than 5% total coliform-positive samples in a month (or 2 positives for systems taking fewer than 40 samples).</b> A Level 2 assessment is triggered by an E. coli MCL violation or a second Level 1 trigger within a rolling 12 months."
   },
   {
     id:"dw-0084", discipline:"dw", sub:"distribution", topic:"coliform-sampling",
@@ -5990,7 +5990,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Annually at a state-approved laboratory"
     ],
     answer: 1,
-    explain: "<b>Surface water source monitoring is ongoing and continuous.</b> Operators must monitor raw water turbidity, coliform, and other parameters to make treatment decisions and document treatment effectiveness."
+    explain: "<b>Operators monitor raw water quality (turbidity, temperature, pH, and more) on an ongoing basis to run the plant and document treatment.</b> Federal raw-water microbial monitoring applies to unfiltered systems and to LT2 source monitoring for Cryptosporidium and E. coli; states may require more."
   },
   {
     id:"dw-0087", discipline:"dw", sub:"distribution", topic:"coliform-sampling",
@@ -6010,8 +6010,8 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     grades:["T2","T3","T4","T5","D2","D3","D4","D5"], diff:2, type:"tf",
     q: "True or False: A positive E. coli result in a distribution system sample automatically constitutes a violation under the Revised Total Coliform Rule.",
     choices: ["True", "False"],
-    answer: 0,
-    explain: "<b>True.</b> Under the RTCR, any confirmed E. coli-positive sample in the distribution system is an acute MCL violation, requiring immediate public notification within 24 hours."
+    answer: 1,
+    explain: "<b>False.</b> Under the RTCR, an E. coli-positive routine sample is not a violation by itself. It becomes an E. coli MCL violation if a repeat sample is total coliform- or E. coli-positive, if an E. coli-positive repeat follows a total coliform-positive routine, or if the system fails to take all required repeats or test a positive repeat for E. coli. An E. coli MCL violation requires Tier 1 public notice within 24 hours. (40 CFR 141.63(c))"
   },
   {
     id:"dw-0089", discipline:"dw", sub:"distribution", topic:"coliform-sampling",
@@ -6027,9 +6027,9 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     id:"dw-0090", discipline:"dw", sub:"treatment", topic:"chlorination",
     grades:["T2","T3","T4","T5"], diff:3, type:"calc",
     q: "A water plant treats 2.5 MGD. If the plant uses sodium hypochlorite at 12.5% strength and needs to apply 2.0 mg/L chlorine, how many gallons of hypochlorite solution are needed per day?",
-    choices: ["25.0 gal/day", "33.3 gal/day", "250 gal/day", "2.5 gal/day"],
+    choices: ["25.0 gal/day", "34.3 gal/day", "250 gal/day", "2.5 gal/day"],
     answer: 1,
-    explain: "<b>lbs Cl/day = 2.0 × 2.5 × 8.34 = 41.7 lbs/day. 12.5% NaOCl has a specific gravity of ~1.165 (9.72 lbs/gal). lbs of solution/day = 41.7 ÷ 0.125 = 333.6 lbs/day. Gallons = 333.6 ÷ 9.72 ≈ 33.3 gal/day.</b> Simplified: gal/day = lbs Cl/day ÷ (strength × solution density) = 41.7 ÷ (0.125 × 9.72) ≈ 33.3 gal/day."
+    explain: "<b>lbs Cl/day = 2.0 × 2.5 × 8.34 = 41.7 lbs/day. 12.5% NaOCl weighs about 9.72 lbs/gal (specific gravity ~1.165). Solution needed = 41.7 ÷ 0.125 = 333.6 lbs/day. Gallons = 333.6 ÷ 9.72 ≈ 34.3 gal/day.</b> Shortcut: gal/day = lbs Cl ÷ (strength × solution weight) = 41.7 ÷ (0.125 × 9.72) ≈ 34.3."
   },
   {
     id:"dw-0091", discipline:"dw", sub:"treatment", topic:"ph-chemistry",
@@ -6084,20 +6084,20 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "True or False: Groundwater systems are always exempt from filtration requirements.",
     choices: ["True", "False"],
     answer: 1,
-    explain: "<b>False.</b> Groundwater under the direct influence of surface water (GWUDI) is subject to SWTR filtration requirements. Additionally, the Groundwater Rule requires 4-log virus treatment for some groundwater systems with sanitary defects."
+    explain: "<b>False.</b> Groundwater under the direct influence of surface water (GWUDI) is subject to SWTR filtration requirements. Separately, under the Groundwater Rule, systems with significant deficiencies or fecal-positive source samples must take corrective action, and 4-log virus treatment is one of the options."
   },
   {
     id:"dw-0096", discipline:"dw", sub:"treatment", topic:"swtr",
     grades:["T2","T3","T4","T5"], diff:2, type:"reg",
-    q: "The Groundwater Rule (GWR) requires systems to achieve at least __ log inactivation/removal of enteric viruses:",
+    q: "When a groundwater system chooses treatment as its corrective action under the Groundwater Rule (GWR), it must achieve at least how much enteric virus inactivation/removal?",
     choices: ["2 log", "3 log", "4 log", "5 log"],
     answer: 2,
-    explain: "<b>The Groundwater Rule requires 4-log treatment of enteric viruses.</b> This applies to systems where sanitary defects are found during surveys, or that have source water showing fecal contamination indicators."
+    explain: "<b>Treatment under the GWR must provide at least 4-log (99.99%) virus inactivation or removal.</b> Treatment is one of four corrective action options. The others are correcting the deficiency, eliminating the contamination source, or switching to another source."
   },
   {
     id:"dw-0097", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
     grades:["T3","T4","T5","D3","D4","D5"], diff:3, type:"reg",
-    q: "Which of the following contaminants has an MCLG of zero, meaning any detectable amount is considered to pose unacceptable cancer risk?",
+    q: "Which of the following contaminants has an MCLG of zero?",
     choices: [
       "Fluoride",
       "Arsenic",
@@ -6139,7 +6139,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Wait 48 hours, then restore service to customers without any testing"
     ],
     answer: 1,
-    explain: "<b>AWWA C651 requires disinfection, flushing, residual verification, and satisfactory bacteriological testing.</b> Two consecutive satisfactory coliform samples are typically required before returning the main to service."
+    explain: "<b>AWWA C651 calls for disinfecting the repaired section, flushing, confirming residual, and collecting bacteriological samples.</b> Depending on the type of break and State rules, a repaired main may go back into service before results return, with follow-up if a sample fails. New mains usually need passing results before service."
   },
   {
     id:"dw-0101", discipline:"dw", sub:"treatment", topic:"filtration",
@@ -6160,7 +6160,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "The Cryptosporidium oocyst is approximately how large?",
     choices: ["0.001–0.01 microns", "0.1–0.5 microns", "4–6 microns", "50–100 microns"],
     answer: 2,
-    explain: "<b>Cryptosporidium oocysts are approximately 4–6 microns in diameter.</b> This size means they can pass through some filter media if the filter is not properly operated. Microfiltration (0.1–10 µm pore size) or ultrafiltration membranes both provide an adequate physical barrier for oocyst removal."
+    explain: "<b>Cryptosporidium oocysts are about 4–6 microns in diameter.</b> They can pass through granular filters that aren't well operated. Microfiltration (pores around 0.1–0.2 µm) and ultrafiltration membranes provide a strong physical barrier; LT2 credit requires membranes that remove particles 1 µm and smaller."
   },
   {
     id:"dw-0103", discipline:"dw", sub:"treatment", topic:"coliform-sampling",
@@ -6220,23 +6220,23 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0108", discipline:"dw", sub:"distribution", topic:"coliform-sampling",
     grades:["T1","T2","T3","T4","T5","D1","D2","D3","D4","D5"], diff:1, type:"reg",
-    q: "The Maximum Contaminant Level Goal (MCLG) for total coliforms is:",
-    choices: ["1 CFU/100 mL", "0 (zero)", "10 CFU/100 mL", "100 CFU/100 mL"],
-    answer: 1,
-    explain: "<b>The MCLG for total coliforms is zero.</b> Any presence of coliform indicates potential sanitary defects or treatment failures. The enforceable standard (MCL) under the RTCR is based on patterns of positive results."
+    q: "Under the Revised Total Coliform Rule (in effect since April 2016), which organism has an MCLG of zero and an MCL?",
+    choices: ["E. coli", "Total coliforms", "Heterotrophic bacteria (HPC)", "Fecal streptococci"],
+    answer: 0,
+    explain: "<b>Since April 1, 2016, the RTCR sets an MCLG of zero and an MCL for E. coli.</b> Total coliforms no longer have an MCL or MCLG. They now serve as an indicator: positive results trigger Level 1 or Level 2 assessments to find and fix sanitary defects."
   },
   {
     id:"dw-0109", discipline:"dw", sub:"distribution", topic:"lcr",
     grades:["T3","T4","T5","D3","D4","D5"], diff:3, type:"reg",
-    q: "Under the Lead and Copper Rule, which materials in the distribution system are considered lead-containing plumbing?",
+    q: "Since 2014, the federal 'lead free' standard limits pipes, fittings, and fixtures to what lead content?",
     choices: [
-      "Only lead pipes (100% lead)",
-      "Pipes, fittings, and fixtures above 0.25% lead (weighted average)",
-      "Any material with greater than 8% lead by weight",
-      "Only pre-1986 copper solder, which could contain up to 50% lead"
+      "0%, meaning no lead at all",
+      "No more than 0.25% (weighted average)",
+      "No more than 8% by weight",
+      "Up to 50%, like pre-1986 solder"
     ],
     answer: 1,
-    explain: "<b>The 2014 Reduction of Lead in Drinking Water Act defines 'lead-free' as ≤0.25% lead for pipes/fittings.</b> Pre-1986, solder could contain up to 50% lead. Lead service lines are defined as those with >85% lead content."
+    explain: "<b>The Reduction of Lead in Drinking Water Act (passed 2011, effective January 4, 2014) amended SDWA Section 1417 so 'lead free' means a weighted average of no more than 0.25% lead on wetted surfaces of pipes, fittings, and fixtures.</b> Solder and flux are limited to 0.2%. Before 2014 the limit for pipes and fittings was 8%, and before 1986 solder could contain up to 50% lead."
   },
   {
     id:"dw-0110", discipline:"dw", sub:"distribution", topic:"distribution-ops",
@@ -6278,7 +6278,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     explain: "<b>The SMCL for color is 15 color units.</b> Secondary MCLs are non-enforceable guidelines based on aesthetic qualities (color, odor, taste). Color above 15 units may indicate organic matter or iron/manganese."
   },
   {
-    id:"dw-0113", discipline:"dw", sub:"treatment", topic:"coliform-sampling",
+    id:"dw-0113", discipline:"dw", sub:"treatment", topic:"distribution-ops",
     grades:["T2","T3","T4","T5","D2","D3","D4","D5"], diff:2, type:"concept",
     q: "A customer complains of a musty/earthy odor in their tap water. The most likely cause is:",
     choices: [
@@ -6301,10 +6301,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0115", discipline:"dw", sub:"treatment", topic:"ct-inactivation",
     grades:["T2","T3","T4","T5"], diff:2, type:"calc",
-    q: "A treatment plant chlorinates at the beginning of a 30-minute contact time basin. The chlorine residual at the end of the basin is 0.8 mg/L. The CT achieved is:",
+    q: "A chlorine contact basin has a T₁₀ of 30 minutes. The chlorine residual at the basin outlet is 0.8 mg/L. The CT achieved is:",
     choices: ["24 mg·min/L", "30 mg·min/L", "0.8 mg·min/L", "38 mg·min/L"],
     answer: 0,
-    explain: "<b>CT = C × T = 0.8 mg/L × 30 min = 24 mg·min/L.</b> The residual used is measured at the end of the contact basin (the exit concentration), representing the minimum residual during contact."
+    explain: "<b>CT = C × T₁₀ = 0.8 mg/L × 30 min = 24 mg·min/L.</b> CT uses T₁₀ (the time for 10% of the water to pass through), not the average detention time, and the residual measured at the outlet."
   },
   {
     id:"dw-0116", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -6348,7 +6348,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0119", discipline:"dw", sub:"treatment", topic:"dbp",
     grades:["T3","T4","T5"], diff:2, type:"concept",
-    q: "Chlorine dioxide (ClO₂) as a disinfectant produces which regulated byproduct?",
+    q: "Chlorine dioxide (ClO₂) used as a disinfectant forms which inorganic byproducts?",
     choices: [
       "Trihalomethanes (TTHM)",
       "Bromate",
@@ -6356,7 +6356,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "N-nitrosamines (NDMA)"
     ],
     answer: 2,
-    explain: "<b>Chlorine dioxide produces chlorite (ClO₂⁻) and chlorate (ClO₃⁻) as byproducts.</b> The MCL for chlorite is 1.0 mg/L. Chlorine dioxide does not produce THMs but its inorganic byproducts require monitoring."
+    explain: "<b>Chlorine dioxide forms chlorite (ClO₂⁻) and chlorate (ClO₃⁻).</b> Chlorite has an MCL of 1.0 mg/L and must be monitored; chlorate has no federal MCL. Chlorine dioxide forms essentially no THMs."
   },
 
   // --- HYDRAULICS (DISTRIBUTION) ---
@@ -6384,10 +6384,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0122", discipline:"dw", sub:"distribution", topic:"hydraulics",
     grades:["D2","D3","D4","D5"], diff:2, type:"concept",
-    q: "Pressure in a distribution system is measured in psi. The minimum acceptable pressure at a service connection under normal operating conditions per AWWA guidelines is:",
+    q: "Pressure in a distribution system is measured in psi. The minimum normal working pressure at a service connection under common design standards (such as the Ten States Standards) is:",
     choices: ["10 psi or more", "20 psi or more", "35–40 psi", "60 psi or more"],
     answer: 2,
-    explain: "<b>AWWA recommends 35–40 psi as the minimum acceptable residential service pressure.</b> Pressures below 20 psi can cause backflow risks, poor performance of plumbing fixtures, and potential for contamination intrusion."
+    explain: "<b>Design standards such as the Ten States Standards call for normal working pressure of at least about 35 psi, and never less than 20 psi under any flow condition, including fire flow.</b> Pressures below 20 psi raise backflow and contamination risks."
   },
   {
     id:"dw-0123", discipline:"dw", sub:"distribution", topic:"hydraulics",
@@ -6493,7 +6493,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0131", discipline:"dw", sub:"distribution", topic:"distribution-ops",
     grades:["D2","D3","D4","D5"], diff:2, type:"concept",
-    q: "New or repaired water mains must be disinfected before being placed in service. The standard practice per AWWA C651 is to:",
+    q: "New water mains must be disinfected before being placed in service. The most common AWWA C651 practice is to:",
     choices: [
       "Flush the new main at 10 ft/s until the discharge runs completely clear of debris",
       "Chlorinate (about 25 mg/L) for 24 hours, then flush and test bacteriologically",
@@ -6501,7 +6501,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Inject ozone at 10 mg/L for 1 hour"
     ],
     answer: 1,
-    explain: "<b>AWWA C651 requires chlorine disinfection (typically 25–50 mg/L initial dose) with a minimum 24-hour contact time, maintaining ≥10 mg/L residual.</b> After flushing, two consecutive passing bacteriological samples (total coliform absent) are required before placing in service."
+    explain: "<b>With AWWA C651's continuous-feed method, chlorine is applied at about 25 mg/L, held 24 hours, and must still read at least 10 mg/L.</b> Other C651 methods include slug dosing (about 100 mg/L for 3 hours) and tablets. After flushing, bacteriological samples must pass, typically two sets taken 24 hours apart, before the main goes into service."
   },
   {
     id:"dw-0132", discipline:"dw", sub:"distribution", topic:"distribution-ops",
@@ -6527,7 +6527,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Maximum allowable velocity in the main that supplies the hydrant"
     ],
     answer: 1,
-    explain: "<b>Fire flow tests measure available flow at 20 psi residual pressure.</b> ISO requires specific flows based on construction type and occupancy. Test data is used to identify system deficiencies and verify model accuracy."
+    explain: "<b>Fire flow tests measure the flow available at 20 psi residual pressure.</b> Fire codes and fire authorities set required fire flows, and ISO uses flow data when rating a community's fire protection. Test data also helps find system weaknesses and calibrate hydraulic models."
   },
   {
     id:"dw-0134", discipline:"dw", sub:"distribution", topic:"distribution-ops",
@@ -6549,7 +6549,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     choices: [
       "A change in pipe material from ductile iron to PVC",
       "Closed valves or PRVs that separate different elevation bands",
-      "The boundary between pressure districts served by different pump stations",
+      "The boundary between areas billed at different water rates",
       "The elevation at which hydrostatic pressure equals atmospheric pressure"
     ],
     answer: 1,
@@ -6605,17 +6605,17 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Neutralize taste-and-odor compounds that form in the distribution system"
     ],
     answer: 1,
-    explain: "<b>Chlorine residual decays due to reactions with pipe walls, organic matter, and elapsed time (water age).</b> Booster stations inject chlorine at strategic points to maintain the minimum 0.2 mg/L free chlorine residual required at all distribution system points."
+    explain: "<b>Chlorine residual decays through reactions with pipe walls and organic matter and with water age.</b> Booster stations add chlorine at strategic points to keep a residual throughout the system. Federally, water entering the distribution system needs at least 0.2 mg/L, and a detectable residual must be present in at least 95% of distribution samples; many states require 0.2 mg/L everywhere."
   },
 
   // --- ADVANCED TREATMENT (T4–T5) ---
   {
     id:"dw-0140", discipline:"dw", sub:"treatment", topic:"ct-inactivation",
     grades:["T4","T5"], diff:3, type:"calc",
-    q: "A water plant uses ozone for primary disinfection. At pH 7 and 15°C, the CT required for 3-log Giardia inactivation with ozone is 0.63 mg·min/L. If the ozone residual leaving the contact basin is 0.3 mg/L and the basin has a T₁₀/T of 0.7, what basin HRT (minutes) achieves the required CT?",
-    choices: ["1.0 min", "3.0 min", "5.0 min", "10.0 min"],
-    answer: 1,
-    explain: "<b>CT achieved = residual × T₁₀ = 0.3 × (T × 0.7). Solve: 0.63 = 0.3 × 0.7 × T; T = 0.63 ÷ 0.21 = 3.0 min.</b> Ozone is a much more powerful disinfectant than chlorine — it requires very low CT values but residual in finished water is zero (ozone decomposes)."
+    q: "A water plant uses ozone for primary disinfection. At 15°C, the CT required for 3-log Giardia inactivation with ozone is 0.95 mg·min/L. If the ozone residual leaving the contact basin is 0.3 mg/L and the basin has a T₁₀/T of 0.7, what basin detention time (minutes) achieves the required CT?",
+    choices: ["1.5 min", "3.0 min", "4.5 min", "9.5 min"],
+    answer: 2,
+    explain: "<b>CT achieved = residual × T₁₀ = 0.3 × (T × 0.7). Solve: 0.95 = 0.21 × T, so T = 0.95 ÷ 0.21 ≈ 4.5 min.</b> Ozone is a very strong disinfectant, so required CT values are small, but it leaves no lasting residual. (3.0 min would only meet the 2-log value of 0.63.)"
   },
   {
     id:"dw-0141", discipline:"dw", sub:"treatment", topic:"ct-inactivation",
@@ -6641,7 +6641,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Membrane modules are backwashed with UV-treated water that inactivates oocysts"
     ],
     answer: 1,
-    explain: "<b>MF/UF membranes physically exclude Cryptosporidium oocysts and Giardia cysts by size.</b> Certified MF/UF systems can receive ≥5.5-log Cryptosporidium removal credit with an integrity testing program. NF/RO membranes also provide removal credit."
+    explain: "<b>MF and UF membranes physically block Cryptosporidium oocysts and Giardia cysts by size.</b> Under LT2, membrane credit equals the lower of the log removal shown in challenge testing and the removal the direct integrity test can verify, so it varies by system. NF and RO membranes can also earn credit."
   },
   {
     id:"dw-0143", discipline:"dw", sub:"treatment", topic:"filtration",
@@ -6693,7 +6693,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "EPA requires separate compliance reporting for each individual pressure zone"
     ],
     answer: 1,
-    explain: "<b>LRAA evaluates each monitoring location independently, preventing system-wide averaging from hiding high-DBP hot spots (typically in long water-age areas).</b> Systems must identify distribution system evaluation locations (DSELs) to maximize monitoring at highest-risk sites."
+    explain: "<b>The LRAA evaluates each monitoring location on its own, so averaging can't hide high-DBP hot spots, which usually sit in long water-age areas.</b> Stage 2 monitoring sites were chosen through the Initial Distribution System Evaluation (IDSE) to target the highest-DBP locations."
   },
   {
     id:"dw-0147", discipline:"dw", sub:"treatment", topic:"coagulation-flocculation",
@@ -6706,7 +6706,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Achieve turbidity ≤0.1 NTU in settled water before filtration"
     ],
     answer: 1,
-    explain: "<b>Enhanced coagulation requires TOC removal based on a matrix of source water TOC and alkalinity.</b> Higher-TOC, lower-alkalinity waters require greater TOC removal (up to 45%). Reducing TOC precursors limits THM/HAA5 formation during disinfection."
+    explain: "<b>Enhanced coagulation requires TOC removal based on a table of source water TOC and alkalinity.</b> Higher-TOC, lower-alkalinity waters require more removal, up to 50%. Removing TOC precursors limits THM and HAA5 formation during disinfection."
   },
   {
     id:"dw-0148", discipline:"dw", sub:"treatment", topic:"ph-chemistry",
@@ -6740,7 +6740,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "Total hardness is reported as mg/L as CaCO₃. A water sample has calcium hardness of 80 mg/L as CaCO₃ and magnesium hardness of 40 mg/L as CaCO₃. What is the total hardness?",
     choices: ["40 mg/L as CaCO₃", "80 mg/L as CaCO₃", "120 mg/L as CaCO₃", "160 mg/L as CaCO₃"],
     answer: 2,
-    explain: "<b>Total hardness = Ca hardness + Mg hardness = 80 + 40 = 120 mg/L as CaCO₃.</b> Water is classified as: soft (<75), moderately hard (75–150), hard (150–300), very hard (>300) mg/L as CaCO₃."
+    explain: "<b>Total hardness = calcium hardness + magnesium hardness = 80 + 40 = 120 mg/L as CaCO₃.</b> Common classifications: soft is under 75, moderately hard is 75–150, hard is 150–300, and very hard is over 300 mg/L as CaCO₃."
   },
   {
     id:"dw-0151", discipline:"dw", sub:"treatment", topic:"turbidity",
@@ -6753,7 +6753,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Temperature gradients that create density layers in the water column"
     ],
     answer: 1,
-    explain: "<b>Turbidity is light scattering by suspended matter.</b> High turbidity is a public health concern because particles can shield pathogens from disinfection (CT credit reduction) and indicate inadequate treatment. The turbidity MCL of 1 NTU (0.3 NTU after filtration) protects against this."
+    explain: "<b>Turbidity is light scattered by suspended matter.</b> High turbidity is a public health concern because particles can shield pathogens from disinfection and signal poor treatment. Filtered water turbidity limits (0.3 NTU in 95% of samples and never above 1 NTU for conventional and direct filtration) are treatment technique requirements under the IESWTR and LT1ESWTR."
   },
   {
     id:"dw-0152", discipline:"dw", sub:"treatment", topic:"turbidity",
@@ -6766,20 +6766,20 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "The backwash frequency of the filter"
     ],
     answer: 1,
-    explain: "<b>Turbidity is the surrogate measure for filtration performance and pathogen removal.</b> The SWTR requires ≤0.3 NTU in 95% of measurements each month. Turbidity spikes after backwash, storms, or source changes indicate reduced pathogen removal credit."
+    explain: "<b>Turbidity is the stand-in measurement for filter performance and pathogen removal.</b> Under the IESWTR and LT1ESWTR, combined filter effluent must be at or below 0.3 NTU in 95% of monthly measurements. Spikes after backwash, storms, or source changes signal reduced pathogen removal."
   },
   {
     id:"dw-0153", discipline:"dw", sub:"treatment", topic:"turbidity",
     grades:["T2","T3","T4","T5"], diff:2, type:"concept",
     q: "A Continuous Turbidity Monitor (CTM) on a filter effluent shows a sudden spike to 0.8 NTU after a rainstorm. The appropriate operator response is:",
     choices: [
-      "Continue normal operation as 0.8 NTU is below the 1.0 NTU MCL",
+      "Continue normal operation, since 0.8 NTU is below the 1.0 NTU limit",
       "Investigate: check coagulant dose, settling, and filters; adjust as needed",
       "Immediately shut down the filter and backwash",
       "Increase chlorine dose to compensate for reduced pathogen removal"
     ],
     answer: 1,
-    explain: "<b>A turbidity spike to 0.8 NTU indicates particle breakthrough, even if below the 1.0 NTU MCL.</b> The SWTR goal is ≤0.3 NTU; operators should investigate coagulation, slow the filter, or take the filter offline if turbidity remains elevated."
+    explain: "<b>A spike to 0.8 NTU at a single filter signals particle breakthrough, even though individual filters have no MCL.</b> Combined filter effluent must stay at or below 0.3 NTU in 95% of readings. Investigate coagulation and settling, slow the filter or take it offline if needed, and watch for the 1.0 NTU individual filter trigger."
   },
   {
     id:"dw-0154", discipline:"dw", sub:"treatment", topic:"filtration",
@@ -6818,7 +6818,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "It is removed by conventional surface water treatment but not groundwater treatment"
     ],
     answer: 1,
-    explain: "<b>Legionella is inhaled as an aerosol — not contracted by drinking.</b> While treatment plants reduce Legionella, it amplifies in premise plumbing (hot water heaters 77–113°F), cooling towers, and showerheads. Building water management plans (WMPs) are required for high-risk buildings under ASHRAE 188."
+    explain: "<b>Legionella is inhaled in aerosols, not caught by drinking water.</b> Treatment plants reduce it, but it grows in premise plumbing (especially warm water around 77–113°F), cooling towers, and showerheads. Water management plans following ASHRAE 188 are voluntary nationally but required in some settings, such as CMS-regulated healthcare facilities and where local codes adopt them."
   },
   {
     id:"dw-0157", discipline:"dw", sub:"treatment", topic:"pathogens",
@@ -6831,7 +6831,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Viruses can't be measured by the same biodosimetry methods used for Cryptosporidium"
     ],
     answer: 1,
-    explain: "<b>Cryptosporidium requires only 3–6 mJ/cm² UV dose for 3-log inactivation; viruses require 50–186 mJ/cm² for comparable inactivation.</b> UV is typically combined with chlorine to provide virus inactivation credit (chlorine) and Cryptosporidium removal (UV). Most surface water systems use both."
+    explain: "<b>Under the LT2 UV dose table, 3-log Cryptosporidium needs 12 mJ/cm² (5.8 for 2-log), while 4-log virus needs 186 mJ/cm².</b> That's why plants often use UV for Cryptosporidium and Giardia inactivation and chlorine for virus credit."
   },
   {
     id:"dw-0158", discipline:"dw", sub:"treatment", topic:"chemical-safety",
@@ -6844,7 +6844,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Neutralize the chlorine with sodium thiosulfate solution before evacuation"
     ],
     answer: 1,
-    explain: "<b>Chlorine gas is denser than air and accumulates in low areas.</b> Exit upwind and uphill. Do not enter without SCBA. Emergency chlorine kits (Kit A for 100-lb cylinders, Kit B for 150-lb tanks, Kit C for 1-ton containers) require trained personnel and SCBA for use."
+    explain: "<b>Chlorine gas is heavier than air and collects in low areas.</b> Exit upwind and uphill, and do not re-enter without SCBA. Chlorine Institute emergency kits (Kit A for 100- and 150-lb cylinders, Kit B for ton containers, Kit C for tank cars and tank trucks) are used only by trained personnel wearing SCBA."
   },
   {
     id:"dw-0159", discipline:"dw", sub:"treatment", topic:"chemical-safety",
@@ -6857,14 +6857,14 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Mixing them produces a corrosive salt that damages chemical feed equipment"
     ],
     answer: 0,
-    explain: "<b>Chlorine and ammonia react to form chloramines and, at high ratios, toxic nitrogen trichloride (NCl₃).</b> Separate storage, containment dikes, and dedicated feed equipment are required. Chlorine must be applied to water BEFORE ammonia to ensure proper chloramine formation (not the reverse)."
+    explain: "<b>Chlorine and ammonia react to form chloramines and, at high chlorine-to-ammonia ratios, toxic nitrogen trichloride (NCl₃).</b> They need separate storage, containment, and dedicated feed equipment. The order and location of chlorine and ammonia feed are set by plant design and must be controlled to keep the ratio in the monochloramine range."
   },
 
   // --- LCR ADVANCED (T4–T5, D4–D5) ---
   {
     id:"dw-0160", discipline:"dw", sub:"treatment", topic:"lcr",
     grades:["T3","T4","T5","D3","D4","D5"], diff:3, type:"reg",
-    q: "Under the Lead and Copper Rule, if the lead 90th percentile action level (15 ppb) is exceeded, the water system must:",
+    q: "Under the current Lead and Copper Rule, if the lead 90th percentile exceeds the 15 ppb action level, the water system must:",
     choices: [
       "Issue a boil water advisory and add iron salts so the lead precipitates",
       "Corrosion control, public education, and possibly lead line replacement",
@@ -6872,7 +6872,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Issue a mandatory lead pipe replacement notice only to the affected customers"
     ],
     answer: 1,
-    explain: "<b>AL exceedance triggers mandatory corrosion control treatment optimization, public education, and — if levels remain elevated — lead service line replacement at a rate of ≥7% per year.</b> The 2024 Lead and Copper Rule Revisions (LCRR) add new requirements including mandatory replacement of all LSLs within 10 years."
+    explain: "<b>An action level exceedance triggers corrosion control treatment steps, public education, and source water monitoring, and if lead stays high, lead service line replacement.</b> The 2021 Lead and Copper Rule Revisions (LCRR) added service line inventories. The 2024 Lead and Copper Rule Improvements (LCRI) require replacing nearly all lead service lines within about 10 years and lower the action level to 10 ppb, with compliance starting November 1, 2027."
   },
   {
     id:"dw-0161", discipline:"dw", sub:"treatment", topic:"lcr",
@@ -6890,41 +6890,41 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0162", discipline:"dw", sub:"distribution", topic:"lcr",
     grades:["D4","D5"], diff:3, type:"concept",
-    q: "The Lead and Copper Rule Revisions (LCRR) require water systems to create a:",
+    q: "The Lead and Copper Rule Revisions (LCRR, 2021) first required water systems to create a:",
     choices: [
       "Chlorine residual map showing lead concentration at each sample site",
       "Service line inventory identifying the material of every line",
       "Continuous lead monitoring program at 10% of service connections annually",
-      "Mandatory lead and copper testing program in all schools within the service area"
+      "Lead monitoring program in every home that has copper plumbing"
     ],
     answer: 1,
-    explain: "<b>The LCRR requires a complete service line inventory categorizing each line as lead, galvanized requiring replacement (GRR), non-lead, or unknown.</b> Unknown service lines must be investigated. The inventory must be publicly available and updated annually."
+    explain: "<b>The LCRR required a service line inventory by October 16, 2024, classifying each line as lead, galvanized requiring replacement, non-lead, or lead status unknown.</b> The inventory must be publicly available. The 2024 LCRI adds regular inventory updates and a lead service line replacement plan."
   },
   {
     id:"dw-0163", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
     grades:["T4","T5"], diff:3, type:"reg",
-    q: "The Total Coliform Rule (TCR) requires a system to collect repeat samples when:",
+    q: "Under the Revised Total Coliform Rule (RTCR), a system must collect repeat samples when:",
     choices: [
       "A distribution sample shows turbidity above 1 NTU at any time",
       "Any routine sample tests positive for total coliform",
-      "Total coliform is detected in more than 5% of routine samples",
+      "Only when more than 5% of the month's routine samples are positive",
       "A distribution system pressure loss occurs"
     ],
     answer: 1,
-    explain: "<b>A single total coliform-positive routine sample triggers repeat sampling at the positive site plus upstream and downstream sites within 24 hours.</b> If the repeat samples are also positive, an acute MCL violation occurs and public notification is required."
+    explain: "<b>Any total coliform-positive routine sample requires at least 3 repeat samples within 24 hours, at the same tap and within 5 connections upstream and downstream.</b> Positive repeats count toward Level 1 or Level 2 assessment triggers. An E. coli MCL violation happens only with certain combinations of E. coli-positive routine and repeat results."
   },
   {
     id:"dw-0164", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
     grades:["T3","T4","T5"], diff:3, type:"reg",
     q: "The Revised Total Coliform Rule (RTCR) replaced the 1989 TCR and now focuses on:",
     choices: [
-      "Detecting E. coli as the fecal indicator instead of total coliform",
+      "Replacing all coliform monitoring with E. coli source sampling",
       "Finding and fixing sanitary defects when coliform is detected",
       "Requiring weekly coliform sampling at all entry points",
       "Eliminating the use of presence/absence methods for coliform testing"
     ],
     answer: 1,
-    explain: "<b>The RTCR requires a Level 1 or Level 2 assessment when coliform is found, identifying sanitary defects for correction.</b> E. coli-positive results trigger an acute MCL violation. The RTCR emphasizes finding contamination pathways rather than just reporting exceedances."
+    explain: "<b>The RTCR requires a Level 1 or Level 2 assessment when coliform results hit a trigger, to find and fix sanitary defects.</b> E. coli MCL violations are acute and require Tier 1 notice. The rule emphasizes finding contamination pathways rather than just counting positives."
   },
   {
     id:"dw-0165", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -6937,7 +6937,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Only when a water quality violation occurs"
     ],
     answer: 1,
-    explain: "<b>Community water systems must deliver CCRs to customers by July 1 each year, reporting on source water, detected contaminants, any violations, and educational information.</b> Systems serving >10,000 must post online; all must mail or distribute directly to customers."
+    explain: "<b>Community water systems must deliver CCRs by July 1 each year, covering source water, detected contaminants, violations, and educational information.</b> Systems serving 50,000 or more must also post the CCR online. Under EPA's 2024 CCR revisions, systems serving 10,000 or more must deliver reports twice a year starting in 2027."
   },
   {
     id:"dw-0166", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -6963,7 +6963,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Natural decomposition of chlorine-based disinfectants in distribution"
     ],
     answer: 1,
-    explain: "<b>Perchlorate is used in solid rocket fuel, explosives, and pyrotechnics.</b> It is also a naturally occurring contaminant in arid regions. Perchlorate interferes with thyroid hormone production; EPA established an MCL of 0.056 mg/L in 2024."
+    explain: "<b>Perchlorate is used in solid rocket fuel, explosives, and fireworks.</b> It also occurs naturally in some arid regions and in some imported nitrate fertilizers. It interferes with the thyroid's uptake of iodide. There is no final federal MCL yet: EPA proposed a rule in January 2026 (MCLG 0.02 mg/L, with MCL options of 0.02, 0.04, or 0.08 mg/L), with a final rule due by May 2027. Some states, such as California (0.006 mg/L), already regulate it."
   },
   {
     id:"dw-0168", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -6981,7 +6981,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0169", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
     grades:["T4","T5"], diff:3, type:"reg",
-    q: "Under the Groundwater Rule (GWR), a groundwater system is required to conduct additional source water monitoring and corrective action when:",
+    q: "Under the Groundwater Rule (GWR), corrective action (or five more source samples, if the State allows) is required when:",
     choices: [
       "Source water turbidity exceeds 1 NTU",
       "A triggered source sample is positive for a fecal indicator",
@@ -6989,7 +6989,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "The system changes its disinfection method from chlorine to UV light"
     ],
     answer: 1,
-    explain: "<b>Under the GWR, a fecal indicator-positive triggered source sample requires a follow-up investigation and corrective action (hydrogeologic sensitivity study, wellhead protection, continuous disinfection, or inactivation treatment).</b> The GWR protects against fecally-contaminated groundwater."
+    explain: "<b>A total coliform-positive routine sample triggers source sampling. If that triggered source sample is positive for a fecal indicator (E. coli, enterococci, or coliphage), the system must take 5 more source samples within 24 hours, unless the State requires immediate corrective action.</b> Any additional positive means corrective action: correct significant deficiencies, provide an alternate source, eliminate the contamination source, or provide 4-log virus treatment."
   },
   {
     id:"dw-0170", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -7002,15 +7002,15 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Within 48 hours to both state and customers"
     ],
     answer: 1,
-    explain: "<b>Acute MCL violations (E. coli-positive, nitrate >10 mg/L, turbidity >1 NTU) require state notification within 24 hours and public notification within 24 hours.</b> Notification must be via media, posting, or direct contact — not just the CCR. Tier 1 public notification protects against immediate health risk."
+    explain: "<b>E. coli MCL violations and nitrate MCL exceedances need Tier 1 public notice within 24 hours by media, posting, or direct delivery, and the State must be notified.</b> A turbidity exceedance above 1 NTU becomes Tier 1 if the State decides so, or if the system can't consult the State within 24 hours. The CCR alone is never enough for an acute violation."
   },
   {
     id:"dw-0171", discipline:"dw", sub:"treatment", topic:"coliform-sampling",
     grades:["T3","T4","T5","D3","D4","D5"], diff:3, type:"concept",
-    q: "The minimum number of routine coliform samples required per month for a system serving 25,000 people is approximately:",
-    choices: ["5", "20", "29", "50"],
+    q: "Under the RTCR, the minimum number of routine coliform samples per month for a system serving 25,000 people is:",
+    choices: ["5", "20", "25", "50"],
     answer: 2,
-    explain: "<b>The RTCR requires monthly samples based on population served: systems serving 25,001–50,000 people must collect ≥29 samples per month.</b> Smaller systems (≤1,000 people) may collect as few as 1 per quarter. Sample sites must be representative of the distribution system."
+    explain: "<b>A system serving 21,501–25,000 people must collect at least 25 routine total coliform samples per month.</b> The next bands are 30 samples (25,001–33,000) and 40 samples (33,001–41,000). Sites must follow a written sampling plan that represents the distribution system. (40 CFR 141.857)"
   },
   {
     id:"dw-0172", discipline:"dw", sub:"distribution", topic:"coliform-sampling",
@@ -7036,7 +7036,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "They react with chlorine to form regulated disinfection byproducts"
     ],
     answer: 1,
-    explain: "<b>Cyanotoxins (microcystin, cylindrospermopsin, etc.) are health advisories — 10-day HA levels exist but no federal primary MCLs.</b> Conventional treatment removes cells but cell lysis (from oxidation or coagulation) can release intracellular toxins. GAC and oxidation (ozone, permanganate) are effective post-lysis treatment."
+    explain: "<b>Cyanotoxins such as microcystin and cylindrospermopsin have EPA health advisories but no federal MCLs.</b> Conventional treatment removes intact cells, but oxidizing cells early (for example with pre-chlorination or permanganate) can break them open and release toxins. GAC, PAC, and ozone are effective against dissolved toxins."
   },
   {
     id:"dw-0174", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -7062,10 +7062,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0176", discipline:"dw", sub:"treatment", topic:"fluoridation",
     grades:["T2","T3","T4","T5"], diff:2, type:"calc",
-    q: "A water plant fluoridates at a dose of 0.7 mg/L from a source naturally containing 0.1 mg/L. If the flow is 2.0 MGD, what is the daily fluorosilicic acid feed rate in lbs/day? (Fluorosilicic acid is 23% fluoride by weight)",
-    choices: ["5.0 lbs/day", "8.7 lbs/day", "17.4 lbs/day", "43.5 lbs/day"],
+    q: "A water plant fluoridates at a dose of 0.7 mg/L from a source naturally containing 0.1 mg/L. If the flow is 2.0 MGD, what is the daily fluorosilicic acid feed rate in lbs/day? (Use an available fluoride content of 18% by weight.)",
+    choices: ["5.0 lbs/day", "10.0 lbs/day", "43.5 lbs/day", "55.6 lbs/day"],
     answer: 3,
-    explain: "<b>Net fluoride dose = 0.7 − 0.1 = 0.6 mg/L. lbs F/day = 0.6 × 2.0 × 8.34 = 10.0 lbs/day. Acid feed = 10.0 ÷ 0.23 = 43.5 lbs/day.</b> Fluorosilicic acid (H₂SiF₆) is the most common fluoride compound used — feed rate must account for its fractional fluoride content."
+    explain: "<b>Net dose = 0.7 − 0.1 = 0.6 mg/L. Fluoride needed = 0.6 × 2.0 × 8.34 = 10.0 lbs/day. Acid feed = 10.0 ÷ 0.18 ≈ 55.6 lbs/day.</b> Commercial fluorosilicic acid is about 23–25% H₂SiF₆, but only about 18–19% of its weight is available fluoride. Dividing by the 23% acid strength instead gives 43.5 lbs/day, which underfeeds."
   },
   {
     id:"dw-0177", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -7078,7 +7078,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "MCLs, Advisories, and Screening Levels"
     ],
     answer: 1,
-    explain: "<b>MCLGs are non-enforceable health goals (as close to zero as feasible for carcinogens). MCLs are enforceable limits set as close to MCLGs as feasible using best available technology. TTs are enforceable procedures (e.g., filtration, corrosion control) where measuring a contaminant is not practical.</b>"
+    explain: "<b>MCLGs are non-enforceable health goals, set at zero for known or probable carcinogens and for microbial contaminants. MCLs are enforceable limits set as close to the MCLG as feasible with the best available technology. Treatment techniques (TTs) are enforceable procedures, like filtration or corrosion control, used where measuring a contaminant isn't practical.</b>"
   },
   {
     id:"dw-0178", discipline:"dw", sub:"treatment", topic:"sdwa-regs",
@@ -7106,10 +7106,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0180", discipline:"dw", sub:"treatment", topic:"ct-inactivation",
     grades:["T3","T4","T5"], diff:3, type:"calc",
-    q: "A surface water plant using free chlorine achieves a CT of 120 mg·min/L at pH 7 and 10°C. Using the SWTR CT tables, this provides approximately how many log credits for Giardia inactivation?",
+    q: "A plant using free chlorine at 1.0 mg/L, pH 7, and 10°C achieves a CT of 75 mg·min/L. The SWTR table CT for 3-log Giardia under these conditions is 112. About how many logs of Giardia inactivation does the plant get?",
     choices: ["0.5-log", "1-log", "2-log", "3-log"],
     answer: 2,
-    explain: "<b>At pH 7, 10°C, free chlorine CT of 120 mg·min/L provides approximately 2.0-log Giardia inactivation.</b> The SWTR requires 3-log Giardia removal/inactivation total; combined filtration (2-log removal credit) and CT (1-log inactivation) is a common strategy. CT tables vary by pH, temperature, and disinfectant type."
+    explain: "<b>Log inactivation = 3 × (CT achieved ÷ CT for 3-log) = 3 × (75 ÷ 112) ≈ 2.0-log.</b> The SWTR requires 3-log Giardia in total from removal plus inactivation. A conventional filtration plant earns 2.5-log removal credit, so it needs only 0.5-log from disinfection."
   },
   {
     id:"dw-0181", discipline:"dw", sub:"treatment", topic:"chlorination",
@@ -7117,7 +7117,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "A plant applies 3.5 mg/L chlorine to water with a chlorine demand of 2.8 mg/L. What is the chlorine residual?",
     choices: ["0.7 mg/L", "1.4 mg/L", "2.8 mg/L", "6.3 mg/L"],
     answer: 0,
-    explain: "<b>Chlorine residual = dose − demand = 3.5 − 2.8 = 0.7 mg/L.</b> The minimum entry-point residual to the distribution system is 0.2 mg/L free chlorine (or 0.5 mg/L total chlorine for chloramine systems). Residual must be detectable throughout the distribution system."
+    explain: "<b>Chlorine residual = dose − demand = 3.5 − 2.8 = 0.7 mg/L.</b> Water entering the distribution system must carry at least 0.2 mg/L of residual disinfectant, and a detectable residual must be maintained in the distribution system."
   },
   {
     id:"dw-0182", discipline:"dw", sub:"treatment", topic:"coagulation-flocculation",
@@ -7133,7 +7133,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "A rapid sand filter has a surface area of 400 ft² and treats 800 GPM. What is the hydraulic loading rate (GPM/ft²)?",
     choices: ["0.5 GPM/ft²", "2.0 GPM/ft²", "5.0 GPM/ft²", "8.0 GPM/ft²"],
     answer: 1,
-    explain: "<b>HLR = flow ÷ area = 800 ÷ 400 = 2.0 GPM/ft².</b> The SWTR limits hydraulic loading rate for conventional filters to ≤2 GPM/ft² (or up to 6 GPM/ft² under the approved optimized rate variance). Exceeding design HLR causes turbidity breakthrough."
+    explain: "<b>HLR = flow ÷ area = 800 ÷ 400 = 2.0 gpm/ft².</b> The SWTR doesn't set a filter loading limit. Design rates come from state standards such as the Ten States Standards (about 2 gpm/ft² for rapid sand, with higher rates allowed for dual or mixed media when justified). Running a filter above its rated loading raises the risk of breakthrough."
   },
   {
     id:"dw-0184", discipline:"dw", sub:"treatment", topic:"swtr",
@@ -7143,7 +7143,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Two consecutive 15-minute readings above 1.0 NTU",
       "Any single reading above 0.3 NTU at any time",
       "A monthly average turbidity above 0.3 NTU",
-      "Not exceed 0.5 NTU at any time"
+      "Any reading above 0.1 NTU in the first hour after backwash"
     ],
     answer: 0,
     explain: "<b>Two consecutive 15-minute readings above 1.0 NTU at an individual filter trigger a filter profile within 7 days, or a report of the obvious cause.</b> Individual filter results are follow-up triggers, not compliance limits. Repeated exceedances escalate: a filter self-assessment, and if problems persist, a Comprehensive Performance Evaluation (CPE). The 0.3 NTU (95%) and 1 NTU limits apply to combined filter effluent."
@@ -7233,7 +7233,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     choices: [
       "Higher turbidity removal due to increased media surface area",
       "Microbes in the media remove biodegradable organics that cause regrowth",
-      "Greater removal of taste-and-odor compounds without requiring GAC",
+      "Complete removal of hardness without needing lime softening",
       "Reduction in backwash water volume required"
     ],
     answer: 1,
@@ -7242,15 +7242,15 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0192", discipline:"dw", sub:"treatment", topic:"ph-chemistry",
     grades:["T3","T4","T5"], diff:3, type:"concept",
-    q: "Aggressive water (low LSI, low pH, low alkalinity) causes which type of corrosion problem in copper service lines?",
+    q: "Water with low pH and low alkalinity flowing through copper plumbing most often causes:",
     choices: [
       "Galvanic corrosion from dissimilar metals at fittings",
-      "Pitting corrosion — localized electrochemical attack creating pinhole leaks",
-      "Microbiologically influenced corrosion (MIC) from sulfate-reducing bacteria",
-      "Uniform surface oxidation forming a green patina"
+      "Elevated copper at the tap and blue-green staining",
+      "Microbiologically influenced corrosion from sulfate-reducing bacteria",
+      "Hard calcium carbonate scale that narrows the pipe"
     ],
     answer: 1,
-    explain: "<b>Low-pH, low-alkalinity water aggressively attacks copper, causing pitting corrosion and pinhole leaks.</b> The LCR action level for copper is 1.3 mg/L at the 90th percentile. Corrosion control (pH/alkalinity adjustment, orthophosphate) is required when the AL is exceeded."
+    explain: "<b>Low-pH, low-alkalinity water dissolves copper evenly from pipe walls, raising copper at the tap and leaving blue-green stains on fixtures.</b> The copper action level is 1.3 mg/L at the 90th percentile. Raising pH and alkalinity or adding orthophosphate reduces copper release. Pinhole pitting is more often tied to high pH with low DIC, or to high chlorine."
   },
   {
     id:"dw-0193", discipline:"dw", sub:"treatment", topic:"chlorination",
@@ -7281,10 +7281,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"dw-0195", discipline:"dw", sub:"distribution", topic:"distribution-ops",
     grades:["D4","D5"], diff:3, type:"concept",
-    q: "A water distribution system's master meter reads 15.2 MG delivered in a month. Customer meter totals sum to 12.8 MG. The system apparent water loss percentage is:",
+    q: "A system's master meter reads 15.2 MG delivered in a month, and customer meters total 12.8 MG billed. What percentage of the water delivered was not billed?",
     choices: ["2.4%", "8.4%", "15.8%", "18.8%"],
     answer: 2,
-    explain: "<b>Water loss % = (delivered − billed) ÷ delivered × 100 = (15.2 − 12.8) ÷ 15.2 × 100 = 2.4 ÷ 15.2 × 100 = 15.8%.</b> AWWA considers >10% non-revenue water (NRW) a trigger for investigation. Real losses (leakage) vs. apparent losses (meter error, unauthorized use) require separate accounting."
+    explain: "<b>Unbilled % = (delivered − billed) ÷ delivered × 100 = (15.2 − 12.8) ÷ 15.2 × 100 ≈ 15.8%.</b> That gap is non-revenue water. AWWA's water audit method (M36) splits it into unbilled authorized use, apparent losses (meter error, data errors, theft), and real losses (leaks), and favors volume-based indicators like ILI over percentages."
   },
   {
     id:"dw-0196", discipline:"dw", sub:"distribution", topic:"distribution-ops",
@@ -7310,20 +7310,20 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Hard water that deposits scale on the meter's measuring chamber or impeller"
     ],
     answer: 1,
-    explain: "<b>Displacement meters (most residential meters) have a minimum threshold — very small flows pass unmetered.</b> This is 'apparent loss' in water audits. Compound meters (residential + fire meter bypass) address this in high-use accounts. Automatic meter reading (AMR) can detect continuous low flow indicating leaks."
+    explain: "<b>Positive displacement meters (most residential meters) have a minimum flow threshold, so very small flows like a dripping fixture can pass unmeasured.</b> This is an apparent loss in water audits. Compound meters pair a high-flow turbine with a small displacement meter to measure both ranges in high-use accounts. Smart meter data can flag continuous low flows that point to leaks."
   },
   {
     id:"dw-0198", discipline:"dw", sub:"treatment", topic:"swtr",
     grades:["T3","T4","T5"], diff:3, type:"concept",
-    q: "Under the SWTR, which pathogen establishes the most conservative (highest) CT requirement for disinfection, driving the design of disinfection systems?",
+    q: "The SWTR chlorine CT tables used to size disinfection are based mainly on inactivating which pathogen?",
     choices: [
       "Giardia lamblia",
-      "Cryptosporidium (for chlorine-based disinfection)",
-      "Viruses such as enteroviruses and norovirus",
+      "Cryptosporidium",
+      "Viruses such as enteroviruses",
       "Total coliform bacteria"
     ],
-    answer: 1,
-    explain: "<b>Cryptosporidium is essentially chlorine-resistant — practical chlorine CT values cannot achieve even 1-log inactivation.</b> For chlorine systems, Cryptosporidium drives the choice of UV or ozone as supplemental treatment under LT2. Giardia drives chlorine CT requirements; viruses have lower CT requirements with chlorine."
+    answer: 0,
+    explain: "<b>The SWTR's chlorine CT tables are built around Giardia, which needs much more CT than viruses do with free chlorine.</b> Cryptosporidium wasn't addressed until later rules. It is so chlorine-resistant that LT2 relies on UV, ozone, chlorine dioxide, membranes, or better filtration instead."
   },
   {
     id:"dw-0199", discipline:"dw", sub:"treatment", topic:"chemical-safety",
@@ -7618,8 +7618,8 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     grades:["D5"], diff:2, type:"calc",
     q: "A utility had 42 main breaks last year on 350 miles of main. What is its break rate in the units commonly used for benchmarking?",
     choices: [
-      "0.12 breaks per mile per year",
-      "8.3 miles per break",
+      "1.2 breaks per mile per year",
+      "0.83 miles per break",
       "12 breaks per 100 miles per year",
       "42 breaks per 100 miles per year"
     ],
@@ -10076,7 +10076,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     choices: [
       "(Settled sludge volume, mL/L) ÷ (MLSS, mg/L) × 1000",
       "(MLSS, mg/L) ÷ (settled sludge volume, mL/L) × 1000",
-      "(Settled sludge volume, mL) ÷ (MLSS, g/L)",
+      "(MLSS, g/L) ÷ (settled sludge volume, mL/L)",
       "(RAS flow, MGD) ÷ (influent flow, MGD) × 100"
     ],
     answer: 0,
@@ -10127,7 +10127,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "BOD removal efficiency improves"
     ],
     answer: 1,
-    explain: "<b>Low DO in the aeration basin favors filamentous bacteria growth, causing sludge bulking.</b> Filamentous organisms like Thiothrix and Type 021N thrive in low-DO conditions and prevent good floc formation."
+    explain: "<b>Low DO in the aeration basin favors filamentous bacteria, causing sludge bulking.</b> Typical low-DO filaments include Sphaerotilus natans, Type 1701, and Haliscomenobacter hydrossis. (Thiothrix and Type 021N point more to septic conditions or nutrient deficiency.)"
   },
   {
     id:"ww-0007", discipline:"ww", sub:"wastewater", topic:"activated-sludge",
@@ -10280,12 +10280,12 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "Class A biosolids differ from Class B biosolids primarily in that Class A:",
     choices: [
       "Has lower heavy metal concentrations than any Class B material",
-      "Has pathogens reduced below detection, with fewer use limits",
+      "Meets stricter pathogen limits, so fewer site restrictions apply",
       "Can only be produced by anaerobic digestion",
       "Has stricter nitrogen limits for land application on farm fields"
     ],
     answer: 1,
-    explain: "<b>Class A biosolids meet stringent pathogen reduction standards and have essentially no restrictions on use or public contact.</b> Class B biosolids have reduced pathogens but retain some restrictions (no grazing, limited public contact after application)."
+    explain: "<b>Class A biosolids meet strict pathogen limits (fecal coliform below 1,000 MPN/g or Salmonella below 3 MPN/4 g, plus process or virus and helminth requirements).</b> Class B has reduced pathogens but carries site restrictions on grazing, harvesting, and public access. 'Exceptional Quality' biosolids, which also meet metals and vector attraction limits, have essentially no use restrictions."
   },
   {
     id:"ww-0021", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
@@ -10303,10 +10303,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"ww-0022", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
     grades:["WW3","WW4","WW5"], diff:3, type:"reg",
-    q: "What is the minimum volatile solids (VS) reduction required by EPA's 40 CFR Part 503 rules for biosolids to meet vector attraction reduction requirements?",
+    q: "Under 40 CFR Part 503, the most common digestion-based option for meeting vector attraction reduction requires volatile solids reduction of at least:",
     choices: ["10% to 20%", "20% to 30%", "38% or more", "60% to 70%"],
     answer: 2,
-    explain: "<b>EPA 40 CFR Part 503 requires a minimum of 38% VS reduction for vector attraction reduction.</b> This is the regulatory floor — well-digested sludge typically achieves 45–60% VS reduction under normal mesophilic digestion temperatures (95–98°F), but 38% is the compliance threshold."
+    explain: "<b>Vector attraction reduction Option 1 is at least 38% volatile solids reduction.</b> It's the most common option for digested sludge, but not the only one; others include extra bench-scale digestion, SOUR for aerobically digested sludge, and alkaline addition. Well-run mesophilic digesters typically reach 45–60%."
   },
   {
     id:"ww-0023", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
@@ -10314,12 +10314,12 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "Temperature-Phased Anaerobic Digestion (TPAD) uses both thermophilic and mesophilic stages to achieve:",
     choices: [
       "Maximum methane production at a reduced operating cost",
-      "Class A pathogen kill in the hot stage, then stabilization",
+      "Strong pathogen kill in the hot stage, then stabilization",
       "Complete nitrification of sludge nitrogen",
       "Chemical precipitation of phosphorus from sludge"
     ],
     answer: 1,
-    explain: "<b>TPAD combines thermophilic digestion (55°C) for pathogen destruction with mesophilic digestion (35°C) for stabilization.</b> The thermophilic stage achieves the time-temperature requirements for Class A biosolids."
+    explain: "<b>TPAD pairs a thermophilic stage (about 55°C) for pathogen kill with a mesophilic stage (about 35°C) for stabilization.</b> It can produce Class A biosolids when the hot stage is designed and run (often batch-wise) to meet Part 503 time-temperature requirements; otherwise it typically qualifies as Class B."
   },
   {
     id:"ww-0024", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
@@ -10340,12 +10340,12 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "Septage received at a wastewater treatment plant must:",
     choices: [
       "Be treated identically to primary influent",
-      "Be screened and fed in at a controlled rate, under Part 503 if land-applied",
+      "Be received under hauled-waste controls and fed in at a controlled rate",
       "Be immediately digested without screening",
       "Only be received during nighttime hours to avoid overloading the plant with BOD"
     ],
     answer: 1,
-    explain: "<b>Septage management is regulated under 40 CFR Part 503.</b> Septage can have very high BOD (up to 10,000 mg/L), TSS, and pathogen levels. Controlled receiving, screening, and tracking are required."
+    explain: "<b>Septage delivered to a POTW is managed as hauled waste under the pretreatment rules (40 CFR 403.5) and the plant's own receiving program.</b> It is strong and highly variable (BOD from hundreds to tens of thousands of mg/L), so plants usually screen it and bleed it in slowly. Part 503 applies only when septage is land-applied directly."
   },
 
   // --- NPDES PERMITS ---
@@ -10399,7 +10399,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "A violation that only applies to industrial dischargers, not municipal plants"
     ],
     answer: 1,
-    explain: "<b>SNC is a designation for serious or persistent NPDES permit violations triggering escalated regulatory response.</b> Criteria include exceeding monthly average limits by ≥40% for two consecutive months, or missing DMR submissions."
+    explain: "<b>SNC flags serious or persistent permit violations for escalated enforcement.</b> For effluent limits, criteria include exceeding a monthly average limit by 40% or more (20% for toxic pollutants) in any two months of a six-month period, or exceeding the same monthly limit by any amount in four or more of six months. Serious reporting failures, such as late or missing DMRs, also count."
   },
   {
     id:"ww-0030", discipline:"ww", sub:"wastewater", topic:"npdes",
@@ -10412,7 +10412,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "BOD and TSS 95% below influent concentrations"
     ],
     answer: 1,
-    explain: "<b>Secondary treatment standards require monthly average effluent BOD and TSS of ≤30 mg/L.</b> The daily maximum is 45 mg/L for both parameters. A minimum 85% BOD removal is also required."
+    explain: "<b>Secondary treatment (40 CFR 133.102) requires BOD₅ and TSS of 30 mg/L or less as a 30-day average and 45 mg/L or less as a 7-day average, with at least 85% removal.</b> The federal secondary treatment rule has no daily maximum."
   },
   {
     id:"ww-0031", discipline:"ww", sub:"wastewater", topic:"npdes",
@@ -10433,7 +10433,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Document it internally and report it on the next monthly DMR"
     ],
     answer: 1,
-    explain: "<b>Anticipated bypasses require advance notice to the permitting authority.</b> Unanticipated bypasses require notification within 24 hours. Bypasses are prohibited unless necessary to prevent loss of life or severe property damage."
+    explain: "<b>Anticipated bypasses need advance notice, at least 10 days ahead if possible; unanticipated bypasses must be reported within 24 hours.</b> Bypasses are prohibited unless unavoidable to prevent loss of life, personal injury, or severe property damage, with no feasible alternative. A bypass that doesn't cause a limit to be exceeded and is for essential maintenance is allowed. (40 CFR 122.41(m))"
   },
 
   // --- EFFLUENT LIMITS (BOD, TSS, AMMONIA, NUTRIENTS) ---
@@ -10559,7 +10559,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"ww-0042", discipline:"ww", sub:"wastewater", topic:"disinfection",
     grades:["WW2","WW3","WW4","WW5"], diff:2, type:"reg",
-    q: "The most common effluent coliform limit in NPDES permits for discharge to receiving waters used for contact recreation is:",
+    q: "A common effluent coliform limit in NPDES permits for discharges to waters used for contact recreation is:",
     choices: [
       "200 MPN/100 mL fecal coliform (monthly geometric mean)",
       "1,000 MPN/100 mL fecal coliform",
@@ -10567,7 +10567,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "500 CFU/100 mL total coliform"
     ],
     answer: 0,
-    explain: "<b>200 MPN/100 mL fecal coliform (monthly geometric mean) is a common effluent limit for recreational waters.</b> Some permits use E. coli (126 MPN/100 mL) or enterococci as alternative indicators. Daily maximums are typically 400 MPN/100 mL."
+    explain: "<b>200 MPN/100 mL fecal coliform as a monthly geometric mean is a long-standing limit for recreational waters, often with a 400 MPN/100 mL maximum.</b> Newer permits increasingly use E. coli (126 per 100 mL) or enterococci, following EPA's recreational water criteria."
   },
 
   // --- PUMPING (HEAD, HORSEPOWER, EFFICIENCY) ---
@@ -10608,10 +10608,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"ww-0046", discipline:"ww", sub:"wastewater", topic:"hydraulics",
     grades:["WW2","WW3","WW4","WW5"], diff:2, type:"calc",
-    q: "If a pump has a water horsepower (WHP) of 10.1 and an overall efficiency of 75%, what is the brake horsepower (BHP) required?",
+    q: "If a pump has a water horsepower (WHP) of 10.1 and a pump efficiency of 75%, what is the brake horsepower (BHP) required?",
     choices: ["7.6 BHP", "10.1 BHP", "13.5 BHP", "15.2 BHP"],
     answer: 2,
-    explain: "<b>BHP = WHP ÷ efficiency = 10.1 ÷ 0.75 = 13.5 BHP.</b> Brake horsepower is the actual power needed from the motor. Overall efficiency includes both pump efficiency and motor efficiency."
+    explain: "<b>BHP = WHP ÷ pump efficiency = 10.1 ÷ 0.75 = 13.5 BHP.</b> Brake horsepower is the power delivered to the pump shaft. To get the motor's electrical input, divide again by motor efficiency."
   },
   {
     id:"ww-0047", discipline:"ww", sub:"wastewater", topic:"hydraulics",
@@ -10660,7 +10660,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "The 5-day BOD test (BOD₅) is conducted at what temperature?",
     choices: ["4°C", "20°C", "25°C", "35°C"],
     answer: 1,
-    explain: "<b>BOD₅ is incubated at 20°C for 5 days.</b> The standardized temperature ensures comparable results between labs. Dissolved oxygen depletion after 5 days (minus a blank correction) represents the BOD."
+    explain: "<b>BOD₅ is incubated at 20°C for 5 days.</b> The standard temperature keeps results comparable between labs. The DO depletion over 5 days, adjusted for dilution (and for seed if the sample was seeded), gives the BOD."
   },
   {
     id:"ww-0051", discipline:"ww", sub:"wastewater", topic:"lab-procedures",
@@ -10676,17 +10676,17 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "In a BOD test, the dilution water blank is used to:",
     choices: [
       "Determine the BOD of the seed culture",
-      "Correct for oxygen demand in the dilution water",
+      "Check that the dilution water adds no oxygen demand",
       "Set the initial DO to 8.0 mg/L",
       "Calibrate the DO meter"
     ],
     answer: 1,
-    explain: "<b>The blank corrects for oxygen demand contributed by the dilution water and any seed added.</b> The blank's DO depletion is subtracted from the sample's DO depletion to calculate true sample BOD."
+    explain: "<b>The dilution water blank is a quality check: its DO depletion over 5 days should be 0.2 mg/L or less.</b> It is not subtracted from sample results. A failed blank means the dilution water or glassware is contaminated, and results must be qualified. Seed demand is corrected separately using seed controls."
   },
   {
     id:"ww-0053", discipline:"ww", sub:"wastewater", topic:"lab-procedures",
     grades:["WW1","WW2","WW3","WW4","WW5"], diff:1, type:"concept",
-    q: "The Settleometer (Imhoff cone or graduated cylinder) test measures:",
+    q: "The settleometer test (a 1- to 2-liter settling container) measures:",
     choices: [
       "The BOD of settled sludge",
       "The volume of settled sludge after 30 minutes (mL/L), used for SVI",
@@ -10741,7 +10741,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "True or False: Composite samples for effluent monitoring are preferred over grab samples for parameters like BOD and TSS because they represent average conditions over time.",
     choices: ["True", "False"],
     answer: 0,
-    explain: "<b>True.</b> Composite samples (time- or flow-proportional) provide a representative average, smoothing out short-term variability in wastewater quality. Grab samples are only appropriate for parameters that change rapidly (e.g., pH, DO, coliform)."
+    explain: "<b>True.</b> Composite samples (time- or flow-proportional) give a representative average and smooth out short-term swings in wastewater quality. Grab samples are required for unstable or fast-changing parameters, such as pH, DO, residual chlorine, bacteria, oil and grease, cyanide, and volatile organics."
   },
 
   // --- SAFETY (CONFINED SPACE, CHEMICAL, H₂S, PPE) ---
@@ -10769,7 +10769,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Only flammable gases"
     ],
     answer: 1,
-    explain: "<b>Atmospheric testing must include O₂ (19.5–23.5% acceptable), LEL (<10% of LEL), and toxic gases like H₂S (<10 ppm) and CO.</b> Testing should be done from outside the space before entry and continuously during occupation."
+    explain: "<b>Test in this order: oxygen (acceptable range 19.5% to 23.5%), flammable gas (below 10% of the LEL), then toxic gases such as H₂S and CO (below their exposure limits).</b> Test from outside the space before entry, and monitor continuously while anyone is inside."
   },
   {
     id:"ww-0060", discipline:"ww", sub:"wastewater", topic:"safety",
@@ -10811,12 +10811,12 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "Sodium hypochlorite (bleach) used for disinfection should not be stored near which substance?",
     choices: [
       "Water",
-      "Acids and organics, which can release chlorine gas",
+      "Acids, which can release chlorine gas",
       "Sodium hydroxide (caustic soda)",
-      "Sodium bisulfite"
+      "Sodium chloride (table salt)"
     ],
     answer: 1,
-    explain: "<b>Sodium hypochlorite must not contact acids or organic materials — the reaction can release toxic chlorine gas.</b> Separate storage for hypochlorite and acids (like hydrochloric acid used for pH adjustment) is essential."
+    explain: "<b>Hypochlorite must never contact acids, which release toxic chlorine gas.</b> Contact with organic materials can cause heat and fire. Keep hypochlorite separate from acids such as hydrochloric acid used for pH adjustment, and from reducing chemicals like sodium bisulfite."
   },
   {
     id:"ww-0064", discipline:"ww", sub:"wastewater", topic:"safety",
@@ -10825,7 +10825,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     choices: [
       "Operating any pump for the first time after installation",
       "Servicing equipment that could start up unexpectedly",
-      "Any entry into a wet well",
+      "Reading a pressure gauge on an operating pump",
       "Handling chemicals in a laboratory setting during testing"
     ],
     answer: 1,
@@ -10971,7 +10971,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Increase the hydraulic retention time in the aeration basin"
     ],
     answer: 0,
-    explain: "<b>Increasing RAS during high flows keeps the sludge blanket level low in the secondary clarifier.</b> High hydraulic flows can push the sludge blanket upward; increasing RAS draws sludge out faster, preventing it from reaching the weirs."
+    explain: "<b>Increasing RAS during high flows keeps the sludge blanket low in the secondary clarifier, so solids don't reach the weirs.</b> But more RAS also raises solids loading on the clarifier, so during very high flows plants may instead shift feed (step-feed) or hold solids in the aeration basin."
   },
   {
     id:"ww-0076", discipline:"ww", sub:"wastewater", topic:"activated-sludge",
@@ -11169,7 +11169,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "True or False: Class B biosolids can be applied to lawns and home gardens with no restrictions.",
     choices: ["True", "False"],
     answer: 1,
-    explain: "<b>False.</b> Class B biosolids have site restrictions including buffers from water bodies, no application where public contact is likely, and restricted use on certain crops. Class A biosolids (not Class B) can be applied to home gardens."
+    explain: "<b>False.</b> Class B biosolids carry site restrictions on harvesting, grazing, and public access, and can't be sold or given away in bags for home use. Only biosolids that meet Class A pathogen limits plus the metals and vector attraction requirements (Exceptional Quality) can be used freely on lawns and home gardens."
   },
   {
     id:"ww-0092", discipline:"ww", sub:"wastewater", topic:"lab-procedures",
@@ -11187,7 +11187,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"ww-0093", discipline:"ww", sub:"wastewater", topic:"activated-sludge",
     grades:["WW3","WW4","WW5"], diff:3, type:"concept",
-    q: "An operator notices the secondary clarifier effluent turbidity has increased dramatically while MLSS remains stable. The most likely cause is:",
+    q: "In the settleometer, mixed liquor settles well in 30 minutes, but after 1–2 hours clumps of sludge with small gas bubbles float to the top. The same clumps appear on the secondary clarifier. The most likely cause is:",
     choices: [
       "Overaeration of the mixed liquor",
       "Rising sludge, with nitrogen bubbles from denitrification lifting floc",
@@ -11195,7 +11195,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Low pH in the aeration basin inhibiting floc formation"
     ],
     answer: 1,
-    explain: "<b>Rising sludge (or 'floating sludge') in the secondary clarifier is caused by denitrification.</b> Nitrate in the sludge is reduced to nitrogen gas by denitrifying bacteria, forming bubbles that carry floc to the surface. Reduce SRT or increase WAS to address."
+    explain: "<b>Sludge that settles well and then floats in clumps with gas bubbles points to denitrification: bacteria in the settled sludge turn nitrate into nitrogen gas, which lifts the floc.</b> First steps are to raise the RAS rate and keep the clarifier blanket low. Longer term, waste more to shorten SRT or add an anoxic zone to remove nitrate before the clarifier."
   },
   {
     id:"ww-0094", discipline:"ww", sub:"wastewater", topic:"hydraulics",
@@ -11355,15 +11355,15 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     q: "A plant wastes 1,043 lbs/day of WAS at a concentration of 0.8% solids (8,000 mg/L). What volume of WAS must be wasted per day (in gallons)?",
     choices: ["833 gal/day", "1,560 gal/day", "15,600 gal/day", "156,000 gal/day"],
     answer: 2,
-    explain: "<b>Volume = mass ÷ (concentration × 8.34) = 1,043 lbs/day ÷ (8,000 mg/L × 8.34 lb/MG·(mg/L)⁻¹). Convert: 8,000 mg/L × 8.34 × 10⁻⁶ MG/gal = 0.0000667 lb/gal. Volume = 1,043 ÷ 0.0000667 = 15,637 ≈ 15,600 gal/day.</b> Alternatively: 1,043 ÷ (8,000 × 8.34 ÷ 1,000,000) = 15,637 GPD."
+    explain: "<b>Volume = mass ÷ (concentration × 8.34). Each gallon of 8,000 mg/L sludge holds 8,000 × 8.34 ÷ 1,000,000 = 0.06672 lb of solids. Volume = 1,043 ÷ 0.06672 ≈ 15,632 ≈ 15,600 gal/day.</b> Shortcut: gal/day = lbs/day ÷ (mg/L × 8.34) × 1,000,000."
   },
   {
     id:"ww-0110", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
     grades:["WW2","WW3","WW4","WW5"], diff:2, type:"calc",
     q: "A plant produces 10,000 lbs/day of sludge at 3% solids. What volume of sludge (gallons/day) must be handled?",
-    choices: ["3,330 gal/day", "10,000 gal/day", "39,900 gal/day", "100,000 gal/day"],
+    choices: ["3,330 gal/day", "10,000 gal/day", "40,000 gal/day", "100,000 gal/day"],
     answer: 2,
-    explain: "<b>Sludge volume = lbs dry solids ÷ (% solids ÷ 100 × 8.34 lb/gal). = 10,000 ÷ (0.03 × 8.34) = 10,000 ÷ 0.250 = 39,900 gal/day.</b> Thickening sludge from 3% to 6% solids halves the volume, reducing pumping and digestion costs."
+    explain: "<b>Sludge volume = lbs dry solids ÷ (fraction solids × 8.34 lb/gal) = 10,000 ÷ (0.03 × 8.34) = 10,000 ÷ 0.2502 ≈ 40,000 gal/day.</b> Thickening sludge from 3% to 6% solids cuts the volume in half, reducing pumping and digestion costs."
   },
   {
     id:"ww-0111", discipline:"ww", sub:"wastewater", topic:"nutrients",
@@ -11496,7 +11496,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "A lift station fails to pump during normal dry-weather flow"
     ],
     answer: 1,
-    explain: "<b>SSOs are unauthorized discharges of raw wastewater from the collection system.</b> They are reportable violations under the Clean Water Act. Causes include I/I overwhelming system capacity, blockages (roots, grease), and pump station failures. EPA's SSO rule requires incident reporting and corrective action."
+    explain: "<b>SSOs are unauthorized discharges of untreated wastewater from the collection system and are prohibited under the Clean Water Act.</b> Causes include I/I overwhelming capacity, blockages from roots or grease, and pump station failures. There is no separate federal SSO rule; reporting and corrective action come from NPDES permit conditions (often 24-hour reporting) and state rules."
   },
   {
     id:"ww-0123", discipline:"ww", sub:"wastewater", topic:"collection-systems",
@@ -11607,7 +11607,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"ww-0131", discipline:"ww", sub:"wastewater", topic:"pretreatment",
     grades:["WW2","WW3","WW4","WW5"], diff:2, type:"concept",
-    q: "The general pretreatment prohibitions in 40 CFR Part 403 prohibit industrial users from discharging to the sewer:",
+    q: "The general and specific pretreatment prohibitions in 40 CFR Part 403 prohibit industrial users from discharging to the sewer:",
     choices: [
       "Any wastewater with BOD above 300 mg/L",
       "Pollutants that cause fire, corrosion (pH <5), blockages, heat, or interference",
@@ -11615,7 +11615,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Any discharge that exceeds the POTW's average influent concentration for a parameter"
     ],
     answer: 1,
-    explain: "<b>General prohibitions protect the collection system and treatment plant from safety hazards and interference.</b> Specific prohibitions include: flammable materials (flash point <140°F), concentrated acids (pH <5.0 unless neutralized), and discharges that alone could create 10% of the LEL in the sewer atmosphere."
+    explain: "<b>The general prohibition bars pass-through and interference. The specific prohibitions bar pollutants that create a fire or explosion hazard (including a closed-cup flashpoint below 140°F), corrosive discharges (pH below 5.0 unless the system is designed for it), flow obstructions, heat that raises plant influent above 104°F (40°C), and slug loads that cause interference.</b> Many local ordinances add limits such as a percentage of the LEL in the sewer atmosphere."
   },
   {
     id:"ww-0132", discipline:"ww", sub:"wastewater", topic:"pretreatment",
@@ -11643,7 +11643,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Anoxic zones alone, followed by aerobic zones for polishing"
     ],
     answer: 1,
-    explain: "<b>A²/O (anaerobic → anoxic → aerobic) provides: (1) anaerobic zone for PAO phosphorus release and VFA uptake; (2) anoxic zone for denitrification using internal recycle of nitrate; (3) aerobic zone for nitrification and PAO phosphorus uptake.</b> Variants include UCT, MLE, Bardenpho, and 5-stage processes."
+    explain: "<b>A²/O (anaerobic → anoxic → aerobic) provides an anaerobic zone for phosphorus release and VFA uptake, an anoxic zone for denitrification using recycled nitrate, and an aerobic zone for nitrification and phosphorus uptake.</b> Other nitrogen-and-phosphorus variants include UCT, VIP, and 5-stage Bardenpho. (MLE and 4-stage Bardenpho remove nitrogen only.)"
   },
   {
     id:"ww-0134", discipline:"ww", sub:"wastewater", topic:"nutrients",
@@ -11770,7 +11770,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Allow the plant to operate at higher F/M ratios without sludge bulking"
     ],
     answer: 1,
-    explain: "<b>Step-feed distributes the food load across the basin, preventing the high-oxygen-demand zone at the influent end seen in plug-flow systems.</b> It also allows the plant to adapt to wet-weather peak flows by concentrating influent at the head end (step-feed becomes contact stabilization during peaks)."
+    explain: "<b>Step-feed spreads the food load along the basin, avoiding the high oxygen demand at the influent end of a plug-flow basin.</b> During wet-weather peaks, many plants shift influent to the downstream passes (contact-stabilization mode), which keeps most of the solids upstream and away from the clarifiers."
   },
   {
     id:"ww-0144", discipline:"ww", sub:"wastewater", topic:"activated-sludge",
@@ -11796,7 +11796,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Provide phosphorus release for EBPR by creating anaerobic conditions"
     ],
     answer: 1,
-    explain: "<b>Selectors create a high-F/M zone (aerobic, anoxic, or anaerobic) at the influent where floc formers quickly consume available substrate.</b> Filamentous organisms are slower to uptake substrate and are outcompeted. Aerobic selectors are simple but less effective; anoxic/anaerobic selectors are more effective for Microthrix."
+    explain: "<b>Selectors create a high-F/M zone (aerobic, anoxic, or anaerobic) at the influent where floc formers quickly take up the available food.</b> Filaments absorb food more slowly and get outcompeted. Selectors work well against many low-F/M filaments, but they generally don't control Microthrix parvicella."
   },
   {
     id:"ww-0146", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
@@ -11887,7 +11887,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Calculate the oxygen uptake rate of the activated sludge sample"
     ],
     answer: 1,
-    explain: "<b>Specific gravity relates sludge density to water.</b> Dense, inorganic sludges have higher specific gravity than organic sludges. For biosolids: % solids ÷ (specific gravity × 100) = volume per unit mass. Most biological sludges have specific gravity of 1.02–1.05."
+    explain: "<b>Specific gravity compares sludge density to water.</b> Inorganic sludges have higher specific gravity than organic ones; most biological sludges are about 1.02–1.05. To find volume: gallons = lb dry solids ÷ (fraction solids × 8.34 × specific gravity)."
   },
   {
     id:"ww-0153", discipline:"ww", sub:"wastewater", topic:"lab-procedures",
@@ -11970,7 +11970,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"ww-0159", discipline:"ww", sub:"wastewater", topic:"hydraulics",
     grades:["WW3","WW4","WW5"], diff:3, type:"concept",
-    q: "An ultrasonic open-channel flow meter (area-velocity sensor) in a sewer measures flow by:",
+    q: "An area-velocity flow meter in a sewer measures flow by:",
     choices: [
       "Measuring the pressure drop through a venturi section in the pipe",
       "Measuring depth for area and Doppler velocity, then flow = area × velocity",
@@ -12045,7 +12045,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Federal Part 503 requires phosphorus-based loading calculations for all land-applied biosolids"
     ],
     answer: 1,
-    explain: "<b>Soils can only absorb a limited amount of phosphorus — once saturated, P runs off in storm events.</b> Chesapeake Bay and other nutrient-impaired watersheds require P-based agronomic rate calculations rather than N-based rates (which allowed higher application rates). Pennsylvania's Act 38 and Maryland regulations are examples."
+    explain: "<b>Soils can hold only so much phosphorus; once saturated, phosphorus washes off in storms.</b> In nutrient-impaired watersheds like the Chesapeake Bay, states such as Maryland require phosphorus-based application rates instead of nitrogen-based rates, which allowed heavier applications."
   },
   {
     id:"ww-0165", discipline:"ww", sub:"wastewater", topic:"npdes",
@@ -12084,7 +12084,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Exactly 7 mg/L for best oxygen transfer"
     ],
     answer: 1,
-    explain: "<b>DO of 1–3 mg/L supports aerobic heterotrophic and nitrifying bacteria without excessive energy cost.</b> Nitrification may require higher DO (>2 mg/L) since nitrifiers have higher oxygen affinity requirements. Aeration costs are typically 50–70% of a plant's total energy budget — DO control optimization is critical."
+    explain: "<b>DO of about 1–3 mg/L supports heterotrophic and nitrifying bacteria without wasting energy.</b> Nitrifiers have a lower affinity for oxygen than heterotrophs, so nitrification often needs DO near 2 mg/L or more. Aeration is commonly half or more of a plant's energy use, so DO control matters."
   },
   {
     id:"ww-0168", discipline:"ww", sub:"wastewater", topic:"hydraulics",
@@ -12097,7 +12097,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "VFDs allow blowers to operate at higher pressure than their design rating"
     ],
     answer: 1,
-    explain: "<b>Affinity laws show that blower power varies as the cube of speed — reducing speed 20% saves ~49% of power.</b> VFDs modulate blower output based on DO feedback, saving energy during low-demand periods (nights, low-flow days) while maintaining process control. VFDs on blowers often provide the largest energy savings opportunity at a POTW."
+    explain: "<b>VFDs slow the blower to match oxygen demand instead of throttling the airflow.</b> Savings are real but smaller than the ideal cube-law estimate, because aeration blowers work against a nearly constant discharge pressure set by diffuser depth. Paired with DO control, blower VFDs are often among a plant's best energy projects."
   },
   {
     id:"ww-0169", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
@@ -12123,7 +12123,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "It causes immediate skin burns at this concentration"
     ],
     answer: 1,
-    explain: "<b>Olfactory fatigue (paralysis) at >150 ppm removes the only natural warning sign of dangerous H₂S levels.</b> Workers may believe the air is safe because they no longer smell it. At >300 ppm, loss of consciousness can occur within seconds. Continuous air monitoring is the only reliable safety control at these concentrations."
+    explain: "<b>Olfactory fatigue at high H₂S levels (roughly 100–150 ppm and up) removes the only natural warning sign.</b> Workers may think the air is safe because they no longer smell it. According to OSHA, collapse can occur within minutes at 500–700 ppm, and unconsciousness comes rapidly above about 700 ppm. Continuous gas monitoring is the only reliable protection."
   },
   {
     id:"ww-0171", discipline:"ww", sub:"wastewater", topic:"regulations",
@@ -12136,7 +12136,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Permanently, with no end date"
     ],
     answer: 1,
-    explain: "<b>NPDES regulations require a minimum 3-year retention period for monitoring records and DMRs.</b> Some parameters (radionuclides, PCBs) have longer retention requirements. Records must be available for inspection by regulators. Electronic records are acceptable but must be protected against alteration."
+    explain: "<b>Federal NPDES rules require keeping monitoring records, including DMRs and calibration data, for at least 3 years.</b> Sewage sludge records must be kept at least 5 years, and the permitting authority can extend any retention period. Records must be available for inspection, and electronic records must be protected against alteration. (40 CFR 122.41(j))"
   },
   {
     id:"ww-0172", discipline:"ww", sub:"wastewater", topic:"regulations",
@@ -12162,7 +12162,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "Testing each individual fiber by dye injection"
     ],
     answer: 1,
-    explain: "<b>PDT/VDT pressurizes (or evacuates) the membrane module and measures pressure/vacuum decay rate — a fast decay rate indicates a breach (fiber break, O-ring failure).</b> Continuous turbidity monitoring provides real-time leak detection. Integrity testing frequency is specified by LT2ESWTR/state regulations and provides pathogen removal credit."
+    explain: "<b>Pressure or vacuum decay testing pressurizes (or evacuates) the membrane module and measures how fast it decays; a fast decay means a breach such as a broken fiber or failed O-ring.</b> Continuous turbidity monitoring gives real-time warning between tests. For wastewater and reuse MBRs, testing frequency is set by state reuse rules or the permit (for example, California Title 22 approvals)."
   },
   {
     id:"ww-0174", discipline:"ww", sub:"wastewater", topic:"activated-sludge",
@@ -12201,7 +12201,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   {
     id:"ww-0177", discipline:"ww", sub:"wastewater", topic:"hydraulics",
     grades:["WW2","WW3","WW4","WW5"], diff:2, type:"concept",
-    q: "A submersible pump in a wet well loses prime and stops pumping. The most likely cause is:",
+    q: "A submersible pump in a wet well becomes air-bound and stops pumping. The most likely cause is:",
     choices: [
       "The motor windings have overheated from extended operation",
       "Air entering at the intake from a vortex or low submergence",
@@ -12209,7 +12209,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "The force main has been blocked by a blockage downstream"
     ],
     answer: 1,
-    explain: "<b>Vortex formation at low wet well levels draws air into the pump intake, breaking prime.</b> Minimum submergence requirements (typically 1.5–2× impeller diameter) prevent vortex formation. Vortex suppressors and submergence monitoring alarms protect against this condition."
+    explain: "<b>At low wet well levels, vortexes pull air into the pump intake until the pump air-binds and stops moving water.</b> Minimum submergence requirements (often about 1.5–2 times the intake diameter) prevent vortexes. Vortex suppressors and low-level alarms add protection."
   },
   {
     id:"ww-0178", discipline:"ww", sub:"wastewater", topic:"safety",
@@ -12248,7 +12248,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "High pH in the aeration basin inhibiting settling"
     ],
     answer: 1,
-    explain: "<b>Rising sludge from denitrification is more common in warm weather (increased biological activity) and with longer sludge blanket retention times.</b> Corrective actions: increase RAS rate, reduce SRT, waste more sludge, or increase DO to reduce nitrate formation. Afternoon temperature peaks accelerate the denitrification rate."
+    explain: "<b>Rising sludge from denitrification is more common in warm weather (faster biology) and when sludge sits too long in the clarifier blanket.</b> Corrective actions: raise the RAS rate to shorten blanket time, waste more to lower SRT, or carry a little more DO into the clarifier to delay denitrification. Afternoon temperature peaks speed up the reaction."
   },
   // --- GRADE 4 (WW4) ---
   {
@@ -12471,7 +12471,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       "100,000 gpd of process wastewater"
     ],
     answer: 2,
-    explain: "<b>40 CFR 403.3(v) defines an SIU as including users discharging 25,000 gpd or more of process wastewater.</b> A user can also be an SIU if it makes up 5% or more of the plant's hydraulic or organic capacity, or if the control authority designates it. Categorical users are always SIUs."
+    explain: "<b>40 CFR 403.3(v) defines an SIU as including users discharging 25,000 gpd or more of process wastewater.</b> A user can also be an SIU if it makes up 5% or more of the plant's hydraulic or organic capacity, or if the Control Authority designates it. Categorical users are SIUs unless the Control Authority classifies them as Non-Significant Categorical Industrial Users."
   },
   {
     id:"ww-0198", discipline:"ww", sub:"wastewater", topic:"sludge-handling",
