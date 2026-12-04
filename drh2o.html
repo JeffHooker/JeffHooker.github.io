@@ -4193,9 +4193,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
         <div class="paywall-title">Dr. H₂O Assist</div>
         <div class="paywall-subtitle">AI troubleshooting for water and wastewater operators</div>
         <div class="paywall-lapsed-msg" id="paywall-lapsed-msg">Your Dr. H₂O Assist subscription has ended. Resubscribe to continue.</div>
-        <div class="paywall-price-row"><span class="paywall-price-live">$1.99</span><span style="font-size:1rem;font-weight:400;color:var(--muted);">/month</span></div>
-        <div class="paywall-price-sub">Free for 7 days, then <span class="paywall-price-live">$1.99</span>/month</div>
-        <div class="paywall-legal">Auto-renews until canceled. Cancel anytime in iPhone Settings → Apple ID → Subscriptions, at least 24 hours before the trial ends to avoid being charged.</div>
+        <div class="paywall-lapsed-msg" id="paywall-web-msg">Dr. H₂O Assist is available in the flocs app for iPhone. Download flocs from the App Store to start your free 7-day trial.</div>
+        <div class="paywall-price-row paywall-native-only"><span class="paywall-price-live">$1.99</span><span style="font-size:1rem;font-weight:400;color:var(--muted);">/month</span></div>
+        <div class="paywall-price-sub paywall-native-only">Free for 7 days, then <span class="paywall-price-live">$1.99</span>/month</div>
+        <div class="paywall-legal paywall-native-only">Auto-renews until canceled. Cancel anytime in iPhone Settings → Apple ID → Subscriptions, at least 24 hours before the trial ends to avoid being charged.</div>
         <div class="paywall-links">
           <a href="YOUR_PRIVACY_POLICY_URL" target="_blank">Privacy Policy</a>
           <span style="color:var(--muted);"> · </span>
@@ -4203,8 +4204,8 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
         </div>
       </div>
       <div class="paywall-btns">
-        <button class="paywall-subscribe-btn" id="paywall-subscribe-btn" onclick="paywallSubscribe()">Start free trial</button>
-        <button class="paywall-restore-btn" id="paywall-restore-btn" onclick="paywallRestore()">Restore Purchases</button>
+        <button class="paywall-subscribe-btn paywall-native-only" id="paywall-subscribe-btn" onclick="paywallSubscribe()">Start free trial</button>
+        <button class="paywall-restore-btn paywall-native-only" id="paywall-restore-btn" onclick="paywallRestore()">Restore Purchases</button>
         <button class="paywall-back-btn" onclick="paywallBack()">← Back</button>
       </div>
     </div>
@@ -4320,8 +4321,20 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     } catch(e) {}
   }
 
+  // True only inside the installed iOS/Android app, not the web version at drh2o.app.
+  function _isNativeApp() {
+    return !!window.Capacitor?.isNativePlatform?.();
+  }
+
+  // Developer testing on this computer only (never true for real users).
+  function _isLocalDev() {
+    return ['localhost', '127.0.0.1'].includes(location.hostname);
+  }
+
   async function _checkEntitlement() {
-    if (!window.Capacitor?.Plugins?.Purchases) return true; // graceful web/dev fallback
+    if (_isLocalDev()) return true;
+    // No free AI on the web version or if the purchase plugin fails to load.
+    if (!_isNativeApp() || !window.Capacitor?.Plugins?.Purchases) return false;
     if (!_rcReady) return false;
     try {
       const { customerInfo } = await window.Capacitor.Plugins.Purchases.getCustomerInfo();
@@ -4333,16 +4346,26 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   function _updateSubStatus(active) {
     const el = document.getElementById('assist-sub-status');
     if (!el) return;
-    el.textContent = active
-      ? 'Dr. H₂O Assist is active. Cancel anytime in iPhone Settings → Apple ID → Subscriptions.'
-      : 'No active subscription.';
+    const restoreBtn = document.getElementById('more-restore-btn');
+    if (restoreBtn) restoreBtn.style.display = _isNativeApp() ? '' : 'none';
+    el.textContent = !_isNativeApp() && !_isLocalDev()
+      ? 'Dr. H₂O Assist is available in the flocs app for iPhone.'
+      : active
+        ? 'Dr. H₂O Assist is active. Cancel anytime in iPhone Settings → Apple ID → Subscriptions.'
+        : 'No active subscription.';
   }
 
   function showAssistPaywall(lapsed) {
     const overlay = document.getElementById('assist-paywall-overlay');
     if (!overlay) return;
+    const onWeb = !_isNativeApp();
     const msg = document.getElementById('paywall-lapsed-msg');
-    if (msg) msg.style.display = lapsed ? 'block' : 'none';
+    if (msg) msg.style.display = lapsed && !onWeb ? 'block' : 'none';
+    const webMsg = document.getElementById('paywall-web-msg');
+    if (webMsg) webMsg.style.display = onWeb ? 'block' : 'none';
+    document.querySelectorAll('.paywall-native-only').forEach(el => {
+      el.style.display = onWeb ? 'none' : '';
+    });
     _loadPaywallPrice();
     overlay.classList.remove('hidden');
   }
@@ -4360,7 +4383,10 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
   }
 
   async function paywallSubscribe() {
-    if (!window.Capacitor?.Plugins?.Purchases) return;
+    if (!window.Capacitor?.Plugins?.Purchases) {
+      alert('Subscriptions are unavailable right now. Please close and reopen flocs, then try again.');
+      return;
+    }
     const btn = document.getElementById('paywall-subscribe-btn');
     if (btn) { btn.disabled = true; btn.textContent = 'Processing…'; }
     try {
@@ -4444,10 +4470,24 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
     if (!active) showAssistPaywall(false);
   }
 
-  _rcInit().then(_initAssistNotice);
+  _rcInit()
+    .then(_initAssistNotice)
+    .then(_checkEntitlement)
+    .then(_updateSubStatus);
 
   const ASSIST_SYSTEM = 'You are Dr. H₂O Assist, an AI helper exclusively for licensed water and wastewater operators. You only answer questions related to water treatment, wastewater treatment, system operations, calculations, compliance, troubleshooting, and operator certification. If asked anything outside this scope, politely decline and redirect the user to water or wastewater topics. Keep responses concise and field-appropriate. Always recommend verifying advice against official regulatory sources.';
   const assistHistory = [];
+
+  // Adds which side of the job the operator is working (from the mode they picked).
+  function assistSystemPrompt() {
+    const mode = localStorage.getItem('drh2o-mode');
+    const ctx = mode === 'waste'
+      ? ' The operator is currently using flocs in Wastewater mode. Assume wastewater treatment or collection context unless they say otherwise.'
+      : mode === 'water'
+        ? ' The operator is currently using flocs in Drinking Water mode. Assume drinking water treatment or distribution context unless they say otherwise.'
+        : '';
+    return ASSIST_SYSTEM + ctx;
+  }
 
   function assistAddBubble(role, text) {
     const el = document.createElement('div');
@@ -4507,7 +4547,7 @@ gal/day = (lbs/day × 100) ÷ (% Strength × 8.34)
       const res = await fetch('https://flocs-api-proxy.jeffrey-hooker.workers.dev', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: assistHistory }),
+        body: JSON.stringify({ system: assistSystemPrompt(), messages: assistHistory }),
         signal: _ctrl.signal
       });
       clearTimeout(_tout);
