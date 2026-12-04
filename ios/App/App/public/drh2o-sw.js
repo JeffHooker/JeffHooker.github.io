@@ -1,4 +1,4 @@
-const CACHE = 'drh2o-v20';
+const CACHE = 'drh2o-v21';
 const ASSETS = [
   '/drh2o.html',
   '/drh2o-manifest.json'
